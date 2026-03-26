@@ -1,0 +1,9 @@
+[package]
+name = "saju-image"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+saju-common = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }

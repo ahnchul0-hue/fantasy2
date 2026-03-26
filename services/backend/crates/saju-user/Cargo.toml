@@ -1,0 +1,11 @@
+[package]
+name = "saju-user"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+saju-common = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+uuid = { workspace = true }
+tracing = { workspace = true }
