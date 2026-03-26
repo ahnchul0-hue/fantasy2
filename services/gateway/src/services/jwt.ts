@@ -19,9 +19,9 @@ export interface RefreshTokenPayload {
 }
 
 // Cache the imported public key after first load
-let cachedPublicKey: jose.KeyLike | null = null;
+let cachedPublicKey: jose.CryptoKey | jose.KeyObject | null = null;
 
-async function getPublicKey(): Promise<jose.KeyLike> {
+async function getPublicKey(): Promise<jose.CryptoKey | jose.KeyObject> {
   if (cachedPublicKey) {
     return cachedPublicKey;
   }

@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import health from "./routes/health.js";
+import auth from "./routes/auth.js";
+import users from "./routes/users.js";
 import { loggerMiddleware } from "./middleware/logger.js";
 import { errorHandler } from "./middleware/error-handler.js";
 
@@ -15,5 +17,7 @@ app.onError(errorHandler);
 
 // Routes
 app.route("/", health);
+app.route("/auth", auth);
+app.route("/users", users);
 
 export default app;

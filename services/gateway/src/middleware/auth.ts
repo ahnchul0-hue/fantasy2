@@ -13,7 +13,7 @@ export type AuthVariables = {
 
 export const authMiddleware: MiddlewareHandler<{
   Variables: AuthVariables;
-}> = async (c, next) => {
+}> = async (c, next): Promise<Response | void> => {
   const authHeader = c.req.header("Authorization");
 
   if (!authHeader) {
