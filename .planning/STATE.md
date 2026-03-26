@@ -2,28 +2,28 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 01
+current_phase: 02
 status: executing
-last_updated: "2026-03-26T12:04:43Z"
+last_updated: "2026-03-26T13:05:57Z"
 progress:
   total_phases: 10
-  completed_phases: 0
-  total_plans: 8
-  completed_plans: 7
+  completed_phases: 1
+  total_plans: 13
+  completed_plans: 9
 ---
 
 # State: AI 사주 앱 (사주천명)
 
 **Created:** 2026-03-26
-**Current Phase:** 01
-**Status:** Executing Phase 01
+**Current Phase:** 02
+**Status:** Executing Phase 02
 
 ## Progress
 
 | Phase | Name | Status | Started | Completed |
 |-------|------|--------|---------|-----------|
 | 1 | Project Infrastructure & Database | Planned | 2026-03-26 | — |
-| 2 | Authentication & User Management | Not Started | — | — |
+| 2 | Authentication & User Management | In Progress | 2026-03-26 | — |
 | 3 | 만세력 Core Engine | Not Started | — | — |
 | 4 | 만세력 Advanced Cycles | Not Started | — | — |
 | 5 | AI Integration & Basic Saju Reading | Not Started | — | — |
@@ -60,10 +60,10 @@ progress:
 
 ## Metrics
 
-- Phases completed: 0/10
-- Plans completed: 7/8 (Phase 01)
+- Phases completed: 1/10
+- Plans completed: 9/13 (Phase 01: 8/8, Phase 02: 1/5)
 - Requirements delivered: 0/37
-- Current velocity: ~12 min/plan
+- Current velocity: ~9 min/plan
 
 ## Blockers
 
@@ -89,6 +89,10 @@ None identified.
 - SQLX_OFFLINE=true as CI global env for compile-time query checks without live DB (Plan 08)
 - PostgreSQL 16 service container for Rust integration tests in CI (Plan 08)
 - Three parallel CI jobs for maximum feedback speed (Plan 08)
+- jose v6 uses CryptoKey|KeyObject instead of KeyLike for JWT verification (Plan 02-02)
+- Fail-open rate limiting strategy when Redis is unavailable (Plan 02-02)
+- Gateway verifies social tokens directly rather than delegating to Rust backend (Plan 02-02)
+- PII protection: birth_date and birth_time values never logged (Plan 02-02)
 
 ## Performance Metrics
 
@@ -98,7 +102,8 @@ None identified.
 | 01 | 06 | 4 min | 3 | 5 |
 | 01 | 07 | 3 min | 4 | 4 |
 | 01 | 08 | 2 min | 2 | 1 |
+| 02 | 02 | 5 min | 8 | 10 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-26 (Plan 08 complete)*
+*Last updated: 2026-03-26 (Plan 02-02 complete)*
