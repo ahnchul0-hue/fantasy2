@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 02
 status: executing
-last_updated: "2026-03-26T13:05:32Z"
+last_updated: "2026-03-26T13:05:57Z"
 progress:
   total_phases: 10
   completed_phases: 1
@@ -22,7 +22,7 @@ progress:
 
 | Phase | Name | Status | Started | Completed |
 |-------|------|--------|---------|-----------|
-| 1 | Project Infrastructure & Database | Complete | 2026-03-26 | 2026-03-26 |
+| 1 | Project Infrastructure & Database | Planned | 2026-03-26 | — |
 | 2 | Authentication & User Management | In Progress | 2026-03-26 | — |
 | 3 | 만세력 Core Engine | Not Started | — | — |
 | 4 | 만세력 Advanced Cycles | Not Started | — | — |
@@ -35,24 +35,35 @@ progress:
 
 ## Current Phase Details
 
-### Phase 2: Authentication & User Management
+### Phase 1: Project Infrastructure & Database
 
 **Plans:**
 
 | # | Plan | Status |
 |---|------|--------|
-| 1 | Rust User Service -- Registration, Profile CRUD, JWT Generation | Complete |
-| 2 | TypeScript Gateway Auth Routes | Planned (Wave 1) |
-| 3 | Social Login Integration | Planned (Wave 2) |
-| 4 | Token Refresh & Session Management | Planned (Wave 2) |
-| 5 | Flutter Auth UI & State | Planned (Wave 3) |
+| 1 | Initialize monorepo directory structure | Planned (Wave 1) |
+| 2 | Set up Rust workspace with crates | Planned (Wave 2) |
+| 3 | Set up TypeScript gateway project | Planned (Wave 2) |
+| 4 | Set up Flutter project | Complete |
+| 5 | Design and create PostgreSQL schema + migrations | Planned (Wave 3) |
+| 6 | Configure Redis | Complete |
+| 7 | Set up Docker Compose for local dev | Complete |
+| 8 | Establish CI pipeline | Complete |
+
+**Success Criteria:**
+
+- [ ] `cargo build` compiles the Rust workspace without errors
+- [ ] `npm run build` in gateway produces a working TypeScript build
+- [ ] `flutter build` completes for both iOS and Android targets
+- [ ] `docker-compose up` starts all services and they communicate
+- [ ] Database migrations run successfully
 
 ## Metrics
 
 - Phases completed: 1/10
 - Plans completed: 9/13 (Phase 01: 8/8, Phase 02: 1/5)
 - Requirements delivered: 0/37
-- Current velocity: ~5 min/plan
+- Current velocity: ~9 min/plan
 
 ## Blockers
 
@@ -78,10 +89,10 @@ None identified.
 - SQLX_OFFLINE=true as CI global env for compile-time query checks without live DB (Plan 08)
 - PostgreSQL 16 service container for Rust integration tests in CI (Plan 08)
 - Three parallel CI jobs for maximum feedback speed (Plan 08)
-- Added axum dependency to saju-common for IntoResponse trait (Plan 02-01)
-- Internal API key validation via per-handler function pattern (Plan 02-01)
-- UserRepository is Clone wrapping PgPool for axum State extraction (Plan 02-01)
-- Used axum 0.8 path syntax {id} instead of legacy :id (Plan 02-01)
+- jose v6 uses CryptoKey|KeyObject instead of KeyLike for JWT verification (Plan 02-02)
+- Fail-open rate limiting strategy when Redis is unavailable (Plan 02-02)
+- Gateway verifies social tokens directly rather than delegating to Rust backend (Plan 02-02)
+- PII protection: birth_date and birth_time values never logged (Plan 02-02)
 
 ## Performance Metrics
 
@@ -91,8 +102,8 @@ None identified.
 | 01 | 06 | 4 min | 3 | 5 |
 | 01 | 07 | 3 min | 4 | 4 |
 | 01 | 08 | 2 min | 2 | 1 |
-| 02 | 01 | 4 min | 6 | 13 |
+| 02 | 02 | 5 min | 8 | 10 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-26 (Plan 02-01 complete)*
+*Last updated: 2026-03-26 (Plan 02-02 complete)*

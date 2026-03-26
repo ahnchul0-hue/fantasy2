@@ -75,15 +75,12 @@ Phase 1 (Infrastructure)
 
 **Requirements:** AUTH-01, AUTH-02, AUTH-03, AUTH-04
 
-**Plans:** (1/8 complete)
-1. ~~Implement Rust user service: registration, profile CRUD, session token generation (saju-user crate)~~ DONE
-2. Integrate Kakao OAuth2 login flow (gateway handles OAuth redirect, Rust stores user)
-3. Integrate Naver OAuth2 login flow
-4. Integrate Apple Sign-In flow
-5. Implement JWT-based session management in TS gateway (issue, validate, refresh tokens)
-6. Build Flutter auth screens: login (social provider buttons), birth datetime input (양력/음력 selector with 윤달 option), profile save
-7. Implement Flutter secure token storage (flutter_secure_storage) and auto-login on app restart
-8. Implement logout endpoint and Flutter logout flow (token invalidation)
+**Plans:** (1/5 complete)
+1. Rust user service: registration, profile CRUD, JWT token generation (saju-user crate)
+2. ~~TS Gateway auth routes, JWT verification, social token validation, session management~~ DONE
+3. TS Gateway internal API key middleware and Rust internal endpoints
+4. Flutter auth screens: social login buttons, birth datetime input, profile save
+5. Flutter secure token storage and auto-login flow
 
 **Success Criteria:**
 - A user can sign up via Kakao, Naver, or Apple and lands on the home screen (AUTH-01)
