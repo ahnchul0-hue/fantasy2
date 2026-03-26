@@ -50,10 +50,10 @@ Phase 1 (Infrastructure)
 
 **Requirements:** None (infrastructure prerequisite)
 
-**Plans:**
-1. Initialize monorepo with `apps/mobile/`, `services/gateway/`, `services/backend/` directory structure
+**Plans:** (2/8 complete)
+1. ~~Initialize monorepo with `apps/mobile/`, `services/gateway/`, `services/backend/` directory structure~~ DONE
 2. Set up Rust workspace with Cargo.toml and initial crates: `saju-common`, `saju-api`, `saju-engine`, `saju-user`, `saju-subscription`, `saju-ab`, `saju-image`
-3. Set up TypeScript gateway project with Hono, Zod, tsconfig, ESLint
+3. ~~Set up TypeScript gateway project with Hono, Zod, tsconfig, ESLint~~ DONE
 4. Set up Flutter project with Riverpod, go_router, Lottie dependency declarations, core theme/constants
 5. Design and create PostgreSQL schema: users, saju_profiles, readings, subscriptions, usage_quotas, ab_experiments tables with migrations (SQLx)
 6. Configure Redis for session cache and rate limiting
