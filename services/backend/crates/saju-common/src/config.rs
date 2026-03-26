@@ -6,6 +6,9 @@ pub struct AppConfig {
     pub redis_url: String,
     pub host: String,
     pub port: u16,
+    pub jwt_private_key: String,
+    pub jwt_public_key: String,
+    pub internal_api_key: String,
 }
 
 impl AppConfig {
@@ -19,6 +22,9 @@ impl AppConfig {
                 .unwrap_or_else(|_| "8080".to_string())
                 .parse()
                 .unwrap_or(8080),
+            jwt_private_key: env::var("JWT_PRIVATE_KEY")?,
+            jwt_public_key: env::var("JWT_PUBLIC_KEY")?,
+            internal_api_key: env::var("INTERNAL_API_KEY")?,
         })
     }
 }
