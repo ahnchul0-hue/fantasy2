@@ -57,6 +57,7 @@ async fn main() {
     let app = Router::new()
         .route("/health", get(health::health_check))
         .nest("/internal/users", routes::internal_users::router())
+        .nest("/internal/auth", routes::internal_auth::router())
         .with_state(state)
         .layer(TraceLayer::new_for_http())
         .layer(CorsLayer::permissive());
