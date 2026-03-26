@@ -101,49 +101,49 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MANSE-01 | — | Pending |
-| MANSE-02 | — | Pending |
-| MANSE-03 | — | Pending |
-| MANSE-04 | — | Pending |
-| MANSE-05 | — | Pending |
-| MANSE-06 | — | Pending |
-| AUTH-01 | — | Pending |
-| AUTH-02 | — | Pending |
-| AUTH-03 | — | Pending |
-| AUTH-04 | — | Pending |
-| SAJU-01 | — | Pending |
-| SAJU-02 | — | Pending |
-| SAJU-03 | — | Pending |
-| SAJU-04 | — | Pending |
-| SAJU-05 | — | Pending |
-| SAJU-06 | — | Pending |
-| SAJU-07 | — | Pending |
-| QNST-01 | — | Pending |
-| QNST-02 | — | Pending |
-| QNST-03 | — | Pending |
-| PAY-01 | — | Pending |
-| PAY-02 | — | Pending |
-| PAY-03 | — | Pending |
-| PAY-04 | — | Pending |
-| PAY-05 | — | Pending |
-| PAY-06 | — | Pending |
-| PAY-07 | — | Pending |
-| PAY-08 | — | Pending |
-| PAY-09 | — | Pending |
-| UX-01 | — | Pending |
-| UX-02 | — | Pending |
-| UX-03 | — | Pending |
-| UX-04 | — | Pending |
-| QA-01 | — | Pending |
-| QA-02 | — | Pending |
-| QA-03 | — | Pending |
-| QA-04 | — | Pending |
+| MANSE-01 | Phase 3: 만세력 Core Engine | Pending |
+| MANSE-02 | Phase 3: 만세력 Core Engine | Pending |
+| MANSE-03 | Phase 4: 만세력 Advanced Cycles | Pending |
+| MANSE-04 | Phase 3: 만세력 Core Engine | Pending |
+| MANSE-05 | Phase 3: 만세력 Core Engine | Pending |
+| MANSE-06 | Phase 3: 만세력 Core Engine | Pending |
+| AUTH-01 | Phase 2: Authentication & User Management | Pending |
+| AUTH-02 | Phase 2: Authentication & User Management | Pending |
+| AUTH-03 | Phase 2: Authentication & User Management | Pending |
+| AUTH-04 | Phase 2: Authentication & User Management | Pending |
+| SAJU-01 | Phase 5: AI Integration & Basic Saju Reading | Pending |
+| SAJU-02 | Phase 8: Content Expansion | Pending |
+| SAJU-03 | Phase 8: Content Expansion | Pending |
+| SAJU-04 | Phase 8: Content Expansion | Pending |
+| SAJU-05 | Phase 5: AI Integration & Basic Saju Reading | Pending |
+| SAJU-06 | Phase 5: AI Integration & Basic Saju Reading | Pending |
+| SAJU-07 | Phase 5: AI Integration & Basic Saju Reading | Pending |
+| QNST-01 | Phase 8: Content Expansion | Pending |
+| QNST-02 | Phase 8: Content Expansion | Pending |
+| QNST-03 | Phase 8: Content Expansion | Pending |
+| PAY-01 | Phase 6: Subscription & Payment Infrastructure | Pending |
+| PAY-02 | Phase 6: Subscription & Payment Infrastructure | Pending |
+| PAY-03 | Phase 6: Subscription & Payment Infrastructure | Pending |
+| PAY-04 | Phase 6: Subscription & Payment Infrastructure | Pending |
+| PAY-05 | Phase 7: Usage Quotas & Entitlement Enforcement | Pending |
+| PAY-06 | Phase 7: Usage Quotas & Entitlement Enforcement | Pending |
+| PAY-07 | Phase 6: Subscription & Payment Infrastructure | Pending |
+| PAY-08 | Phase 6: Subscription & Payment Infrastructure | Pending |
+| PAY-09 | Phase 7: Usage Quotas & Entitlement Enforcement | Pending |
+| UX-01 | Phase 9: Visual Experience | Pending |
+| UX-02 | Phase 9: Visual Experience | Pending |
+| UX-03 | Phase 9: Visual Experience | Pending |
+| UX-04 | Phase 9: Visual Experience | Pending |
+| QA-01 | Phase 10: Quality Assurance & A/B Testing | Pending |
+| QA-02 | Phase 10: Quality Assurance & A/B Testing | Pending |
+| QA-03 | Phase 10: Quality Assurance & A/B Testing | Pending |
+| QA-04 | Phase 10: Quality Assurance & A/B Testing | Pending |
 
 **Coverage:**
 - v1 requirements: 37 total
-- Mapped to phases: 0
-- Unmapped: 37 ⚠️
+- Mapped to phases: 37
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-26*
-*Last updated: 2026-03-26 after initial definition*
+*Last updated: 2026-03-26 after roadmap creation*
