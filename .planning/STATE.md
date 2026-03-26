@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 01
 status: executing
-last_updated: "2026-03-26T11:33:21.484Z"
+last_updated: "2026-03-26T11:32:50Z"
 progress:
   total_phases: 10
   completed_phases: 0
@@ -22,7 +22,7 @@ progress:
 
 | Phase | Name | Status | Started | Completed |
 |-------|------|--------|---------|-----------|
-| 1 | Project Infrastructure & Database | Planned | 2026-03-26 | — |
+| 1 | Project Infrastructure & Database | In Progress | 2026-03-26 | — |
 | 2 | Authentication & User Management | Not Started | — | — |
 | 3 | 만세력 Core Engine | Not Started | — | — |
 | 4 | 만세력 Advanced Cycles | Not Started | — | — |
@@ -42,8 +42,8 @@ progress:
 | # | Plan | Status |
 |---|------|--------|
 | 1 | Initialize monorepo directory structure | Complete |
-| 2 | Set up Rust workspace with crates | Complete |
-| 3 | Set up TypeScript gateway project | Planned (Wave 2) |
+| 2 | Set up Rust workspace with crates | Planned (Wave 2) |
+| 3 | Set up TypeScript gateway project | Complete |
 | 4 | Set up Flutter project | Planned (Wave 2) |
 | 5 | Design and create PostgreSQL schema + migrations | Planned (Wave 3) |
 | 6 | Configure Redis | Planned (Wave 3) |
@@ -52,8 +52,8 @@ progress:
 
 **Success Criteria:**
 
-- [x] `cargo build` compiles the Rust workspace without errors
-- [ ] `npm run build` in gateway produces a working TypeScript build
+- [ ] `cargo build` compiles the Rust workspace without errors
+- [x] `npm run build` in gateway produces a working TypeScript build
 - [ ] `flutter build` completes for both iOS and Android targets
 - [ ] `docker-compose up` starts all services and they communicate
 - [ ] Database migrations run successfully
@@ -64,9 +64,20 @@ progress:
 - Requirements delivered: 0/37
 - Current velocity: N/A (not started)
 
+## Decisions
+
+- Separated app.ts from index.ts in gateway for Hono testability (Plan 03)
+- Added .prettierignore to gateway to exclude dist/ from format checks (Plan 03)
+
 ## Blockers
 
 None identified.
+
+## Performance Metrics
+
+| Phase | Plan | Duration | Tasks | Files |
+|-------|------|----------|-------|-------|
+| 01 | 03 | 6min | 6 | 12 |
 
 ## Notes
 
@@ -76,4 +87,4 @@ None identified.
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-26 (Plan 02 complete)*
+*Last updated: 2026-03-26 (Plan 01-03 complete)*
