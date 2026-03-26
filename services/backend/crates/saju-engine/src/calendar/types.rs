@@ -210,7 +210,156 @@ impl fmt::Display for HeavenlyStem {
 }
 
 // ---------------------------------------------------------------------------
-// Tests for Task 1 (HeavenlyStem) + FiveElement + YinYang
+// EarthlyBranch (지지/地支)
+// ---------------------------------------------------------------------------
+
+/// The 12 Earthly Branches (지지/地支).
+///
+/// Each branch has an index (0-11), an associated element, and a yin-yang polarity.
+/// Unlike stems, the yin-yang mapping is NOT simply even/odd -- it follows
+/// the traditional irregular pattern from 사주 theory.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum EarthlyBranch {
+    /// 子 (자) - index 0, Water, Yang
+    Ja,
+    /// 丑 (축) - index 1, Earth, Yin
+    Chuk,
+    /// 寅 (인) - index 2, Wood, Yang
+    In,
+    /// 卯 (묘) - index 3, Wood, Yin
+    Myo,
+    /// 辰 (진) - index 4, Earth, Yang
+    Jin,
+    /// 巳 (사) - index 5, Fire, Yin
+    Sa,
+    /// 午 (오) - index 6, Fire, Yang
+    O,
+    /// 未 (미) - index 7, Earth, Yin
+    Mi,
+    /// 申 (신) - index 8, Metal, Yang
+    Sin,
+    /// 酉 (유) - index 9, Metal, Yin
+    Yu,
+    /// 戌 (술) - index 10, Earth, Yang
+    Sul,
+    /// 亥 (해) - index 11, Water, Yin
+    Hae,
+}
+
+/// All 12 branches in order for indexed lookup.
+const BRANCHES: [EarthlyBranch; 12] = [
+    EarthlyBranch::Ja,
+    EarthlyBranch::Chuk,
+    EarthlyBranch::In,
+    EarthlyBranch::Myo,
+    EarthlyBranch::Jin,
+    EarthlyBranch::Sa,
+    EarthlyBranch::O,
+    EarthlyBranch::Mi,
+    EarthlyBranch::Sin,
+    EarthlyBranch::Yu,
+    EarthlyBranch::Sul,
+    EarthlyBranch::Hae,
+];
+
+impl EarthlyBranch {
+    /// Create an `EarthlyBranch` from an index (wraps via `idx % 12`).
+    pub fn from_index(idx: usize) -> Self {
+        BRANCHES[idx % 12]
+    }
+
+    /// Returns the index (0..11) of this branch.
+    pub fn index(&self) -> usize {
+        match self {
+            EarthlyBranch::Ja => 0,
+            EarthlyBranch::Chuk => 1,
+            EarthlyBranch::In => 2,
+            EarthlyBranch::Myo => 3,
+            EarthlyBranch::Jin => 4,
+            EarthlyBranch::Sa => 5,
+            EarthlyBranch::O => 6,
+            EarthlyBranch::Mi => 7,
+            EarthlyBranch::Sin => 8,
+            EarthlyBranch::Yu => 9,
+            EarthlyBranch::Sul => 10,
+            EarthlyBranch::Hae => 11,
+        }
+    }
+
+    /// Returns the Five Element associated with this branch.
+    ///
+    /// The branch-element mapping follows the traditional pattern:
+    /// - Water: 子, 亥
+    /// - Earth: 丑, 辰, 未, 戌
+    /// - Wood: 寅, 卯
+    /// - Fire: 巳, 午
+    /// - Metal: 申, 酉
+    pub fn element(&self) -> FiveElement {
+        match self {
+            EarthlyBranch::Ja | EarthlyBranch::Hae => FiveElement::Water,
+            EarthlyBranch::Chuk | EarthlyBranch::Jin | EarthlyBranch::Mi | EarthlyBranch::Sul => {
+                FiveElement::Earth
+            }
+            EarthlyBranch::In | EarthlyBranch::Myo => FiveElement::Wood,
+            EarthlyBranch::Sa | EarthlyBranch::O => FiveElement::Fire,
+            EarthlyBranch::Sin | EarthlyBranch::Yu => FiveElement::Metal,
+        }
+    }
+
+    /// Returns the Yin-Yang polarity of this branch.
+    ///
+    /// The branch yin-yang pattern follows tradition:
+    /// - Yang: 子(0), 寅(2), 辰(4), 午(6), 申(8), 戌(10)
+    /// - Yin:  丑(1), 卯(3), 巳(5), 未(7), 酉(9), 亥(11)
+    pub fn yinyang(&self) -> YinYang {
+        if self.index() % 2 == 0 {
+            YinYang::Yang
+        } else {
+            YinYang::Yin
+        }
+    }
+
+    /// Returns the Korean name (한글).
+    pub fn korean_name(&self) -> &'static str {
+        match self {
+            EarthlyBranch::Ja => "자",
+            EarthlyBranch::Chuk => "축",
+            EarthlyBranch::In => "인",
+            EarthlyBranch::Myo => "묘",
+            EarthlyBranch::Jin => "진",
+            EarthlyBranch::Sa => "사",
+            EarthlyBranch::O => "오",
+            EarthlyBranch::Mi => "미",
+            EarthlyBranch::Sin => "신",
+            EarthlyBranch::Yu => "유",
+            EarthlyBranch::Sul => "술",
+            EarthlyBranch::Hae => "해",
+        }
+    }
+}
+
+impl fmt::Display for EarthlyBranch {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let hanja = match self {
+            EarthlyBranch::Ja => "子",
+            EarthlyBranch::Chuk => "丑",
+            EarthlyBranch::In => "寅",
+            EarthlyBranch::Myo => "卯",
+            EarthlyBranch::Jin => "辰",
+            EarthlyBranch::Sa => "巳",
+            EarthlyBranch::O => "午",
+            EarthlyBranch::Mi => "未",
+            EarthlyBranch::Sin => "申",
+            EarthlyBranch::Yu => "酉",
+            EarthlyBranch::Sul => "戌",
+            EarthlyBranch::Hae => "亥",
+        };
+        write!(f, "{hanja}")
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Tests
 // ---------------------------------------------------------------------------
 
 #[cfg(test)]
@@ -321,5 +470,90 @@ mod tests {
         assert_eq!(HeavenlyStem::Gap.korean_name(), "갑");
         assert_eq!(HeavenlyStem::Eul.korean_name(), "을");
         assert_eq!(HeavenlyStem::Gye.korean_name(), "계");
+    }
+
+    // -- EarthlyBranch tests --
+
+    #[test]
+    fn branch_from_index_basic() {
+        assert_eq!(EarthlyBranch::from_index(0), EarthlyBranch::Ja);
+        assert_eq!(EarthlyBranch::from_index(1), EarthlyBranch::Chuk);
+        assert_eq!(EarthlyBranch::from_index(11), EarthlyBranch::Hae);
+    }
+
+    #[test]
+    fn branch_from_index_wraps() {
+        assert_eq!(EarthlyBranch::from_index(12), EarthlyBranch::Ja);
+        assert_eq!(EarthlyBranch::from_index(13), EarthlyBranch::Chuk);
+        assert_eq!(EarthlyBranch::from_index(24), EarthlyBranch::Ja);
+    }
+
+    #[test]
+    fn branch_index_roundtrip() {
+        for i in 0..12 {
+            assert_eq!(EarthlyBranch::from_index(i).index(), i);
+        }
+    }
+
+    #[test]
+    fn branch_elements() {
+        // Water: 子, 亥
+        assert_eq!(EarthlyBranch::Ja.element(), FiveElement::Water);
+        assert_eq!(EarthlyBranch::Hae.element(), FiveElement::Water);
+        // Earth: 丑, 辰, 未, 戌
+        assert_eq!(EarthlyBranch::Chuk.element(), FiveElement::Earth);
+        assert_eq!(EarthlyBranch::Jin.element(), FiveElement::Earth);
+        assert_eq!(EarthlyBranch::Mi.element(), FiveElement::Earth);
+        assert_eq!(EarthlyBranch::Sul.element(), FiveElement::Earth);
+        // Wood: 寅, 卯
+        assert_eq!(EarthlyBranch::In.element(), FiveElement::Wood);
+        assert_eq!(EarthlyBranch::Myo.element(), FiveElement::Wood);
+        // Fire: 巳, 午
+        assert_eq!(EarthlyBranch::Sa.element(), FiveElement::Fire);
+        assert_eq!(EarthlyBranch::O.element(), FiveElement::Fire);
+        // Metal: 申, 酉
+        assert_eq!(EarthlyBranch::Sin.element(), FiveElement::Metal);
+        assert_eq!(EarthlyBranch::Yu.element(), FiveElement::Metal);
+    }
+
+    #[test]
+    fn branch_yinyang() {
+        // Yang: 子(0), 寅(2), 辰(4), 午(6), 申(8), 戌(10)
+        assert_eq!(EarthlyBranch::Ja.yinyang(), YinYang::Yang);
+        assert_eq!(EarthlyBranch::In.yinyang(), YinYang::Yang);
+        assert_eq!(EarthlyBranch::Jin.yinyang(), YinYang::Yang);
+        assert_eq!(EarthlyBranch::O.yinyang(), YinYang::Yang);
+        assert_eq!(EarthlyBranch::Sin.yinyang(), YinYang::Yang);
+        assert_eq!(EarthlyBranch::Sul.yinyang(), YinYang::Yang);
+        // Yin: 丑(1), 卯(3), 巳(5), 未(7), 酉(9), 亥(11)
+        assert_eq!(EarthlyBranch::Chuk.yinyang(), YinYang::Yin);
+        assert_eq!(EarthlyBranch::Myo.yinyang(), YinYang::Yin);
+        assert_eq!(EarthlyBranch::Sa.yinyang(), YinYang::Yin);
+        assert_eq!(EarthlyBranch::Mi.yinyang(), YinYang::Yin);
+        assert_eq!(EarthlyBranch::Yu.yinyang(), YinYang::Yin);
+        assert_eq!(EarthlyBranch::Hae.yinyang(), YinYang::Yin);
+    }
+
+    #[test]
+    fn branch_display() {
+        assert_eq!(format!("{}", EarthlyBranch::Ja), "子");
+        assert_eq!(format!("{}", EarthlyBranch::Chuk), "丑");
+        assert_eq!(format!("{}", EarthlyBranch::In), "寅");
+        assert_eq!(format!("{}", EarthlyBranch::Myo), "卯");
+        assert_eq!(format!("{}", EarthlyBranch::Jin), "辰");
+        assert_eq!(format!("{}", EarthlyBranch::Sa), "巳");
+        assert_eq!(format!("{}", EarthlyBranch::O), "午");
+        assert_eq!(format!("{}", EarthlyBranch::Mi), "未");
+        assert_eq!(format!("{}", EarthlyBranch::Sin), "申");
+        assert_eq!(format!("{}", EarthlyBranch::Yu), "酉");
+        assert_eq!(format!("{}", EarthlyBranch::Sul), "戌");
+        assert_eq!(format!("{}", EarthlyBranch::Hae), "亥");
+    }
+
+    #[test]
+    fn branch_korean_names() {
+        assert_eq!(EarthlyBranch::Ja.korean_name(), "자");
+        assert_eq!(EarthlyBranch::Chuk.korean_name(), "축");
+        assert_eq!(EarthlyBranch::Hae.korean_name(), "해");
     }
 }
