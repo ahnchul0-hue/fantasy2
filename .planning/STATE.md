@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 01
 status: executing
-last_updated: "2026-03-26T11:40:31Z"
+last_updated: "2026-03-26T11:50:38Z"
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 8
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -46,7 +46,7 @@ progress:
 | 3 | Set up TypeScript gateway project | Planned (Wave 2) |
 | 4 | Set up Flutter project | Complete |
 | 5 | Design and create PostgreSQL schema + migrations | Planned (Wave 3) |
-| 6 | Configure Redis | Planned (Wave 3) |
+| 6 | Configure Redis | Complete |
 | 7 | Set up Docker Compose for local dev | Planned (Wave 4) |
 | 8 | Establish CI pipeline | Planned (Wave 5) |
 
@@ -61,9 +61,9 @@ progress:
 ## Metrics
 
 - Phases completed: 0/10
-- Plans completed: 4/8 (Phase 01)
+- Plans completed: 5/8 (Phase 01)
 - Requirements delivered: 0/37
-- Current velocity: ~14 min/plan
+- Current velocity: ~12 min/plan
 
 ## Blockers
 
@@ -80,13 +80,17 @@ None identified.
 - Used Riverpod 2.6.x instead of 3.x due to Dart 3.6.0 SDK constraint (Plan 04)
 - Set Android minSdk to 24 for RevenueCat compatibility (Plan 04)
 - Bumped AGP to 8.2.2 + Gradle 8.5 for Java 21 compatibility (Plan 04)
+- Used named import { Redis } from ioredis for NodeNext module resolution compatibility (Plan 06)
+- Gateway uses DB 0, backend uses DB 1 for logical Redis separation (Plan 06)
+- Lazy connect strategy so services start gracefully without Redis (Plan 06)
 
 ## Performance Metrics
 
 | Phase | Plan | Duration | Tasks | Files |
 |-------|------|----------|-------|-------|
 | 01 | 04 | 14 min | 7 | 142+ |
+| 01 | 06 | 4 min | 3 | 5 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-26 (Plan 04 complete)*
+*Last updated: 2026-03-26 (Plan 06 complete)*
