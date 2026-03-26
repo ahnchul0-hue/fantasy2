@@ -75,11 +75,11 @@ Phase 1 (Infrastructure)
 
 **Requirements:** AUTH-01, AUTH-02, AUTH-03, AUTH-04
 
-**Plans:** (1/5 complete)
+**Plans:** (2/5 complete)
 1. Rust user service: registration, profile CRUD, JWT token generation (saju-user crate)
 2. ~~TS Gateway auth routes, JWT verification, social token validation, session management~~ DONE
 3. TS Gateway internal API key middleware and Rust internal endpoints
-4. Flutter auth screens: social login buttons, birth datetime input, profile save
+4. ~~Token generation endpoint, refresh flow integration, auth integration tests~~ DONE
 5. Flutter secure token storage and auto-login flow
 
 **Success Criteria:**
