@@ -1,4 +1,4 @@
-import Redis from "ioredis";
+import { Redis } from "ioredis";
 import { logger } from "../middleware/logger.js";
 
 let redisClient: Redis | null = null;
@@ -9,7 +9,7 @@ export function getRedisClient(): Redis {
 
     redisClient = new Redis(redisUrl, {
       maxRetriesPerRequest: 3,
-      retryStrategy(times) {
+      retryStrategy(times: number) {
         if (times > 3) {
           logger.warn("Redis connection failed after 3 retries");
           return null; // Stop retrying
@@ -23,7 +23,7 @@ export function getRedisClient(): Redis {
       logger.info("Redis connected (gateway, DB 0)");
     });
 
-    redisClient.on("error", (err) => {
+    redisClient.on("error", (err: Error) => {
       logger.error({ err: err.message }, "Redis connection error");
     });
   }
