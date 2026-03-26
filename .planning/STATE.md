@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 01
 status: executing
-last_updated: "2026-03-26T11:59:31Z"
+last_updated: "2026-03-26T12:04:43Z"
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 8
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -48,7 +48,7 @@ progress:
 | 5 | Design and create PostgreSQL schema + migrations | Planned (Wave 3) |
 | 6 | Configure Redis | Complete |
 | 7 | Set up Docker Compose for local dev | Complete |
-| 8 | Establish CI pipeline | Planned (Wave 5) |
+| 8 | Establish CI pipeline | Complete |
 
 **Success Criteria:**
 
@@ -61,7 +61,7 @@ progress:
 ## Metrics
 
 - Phases completed: 0/10
-- Plans completed: 6/8 (Phase 01)
+- Plans completed: 7/8 (Phase 01)
 - Requirements delivered: 0/37
 - Current velocity: ~12 min/plan
 
@@ -86,6 +86,9 @@ None identified.
 - cargo-chef for Rust dependency caching in Docker builds (Plan 07)
 - SQLX_OFFLINE=true for Docker builds without running PostgreSQL (Plan 07)
 - Root build context with service-specific Dockerfiles in infra/docker/ (Plan 07)
+- SQLX_OFFLINE=true as CI global env for compile-time query checks without live DB (Plan 08)
+- PostgreSQL 16 service container for Rust integration tests in CI (Plan 08)
+- Three parallel CI jobs for maximum feedback speed (Plan 08)
 
 ## Performance Metrics
 
@@ -94,7 +97,8 @@ None identified.
 | 01 | 04 | 14 min | 7 | 142+ |
 | 01 | 06 | 4 min | 3 | 5 |
 | 01 | 07 | 3 min | 4 | 4 |
+| 01 | 08 | 2 min | 2 | 1 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-26 (Plan 07 complete)*
+*Last updated: 2026-03-26 (Plan 08 complete)*

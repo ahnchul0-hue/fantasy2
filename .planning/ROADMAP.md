@@ -50,7 +50,7 @@ Phase 1 (Infrastructure)
 
 **Requirements:** None (infrastructure prerequisite)
 
-**Plans:** (6/8 complete)
+**Plans:** (7/8 complete)
 1. ~~Initialize monorepo with `apps/mobile/`, `services/gateway/`, `services/backend/` directory structure~~ DONE
 2. ~~Set up Rust workspace with Cargo.toml and initial crates: `saju-common`, `saju-api`, `saju-engine`, `saju-user`, `saju-subscription`, `saju-ab`, `saju-image`~~ DONE
 3. ~~Set up TypeScript gateway project with Hono, Zod, tsconfig, ESLint~~ DONE
@@ -58,7 +58,7 @@ Phase 1 (Infrastructure)
 5. Design and create PostgreSQL schema: users, saju_profiles, readings, subscriptions, usage_quotas, ab_experiments tables with migrations (SQLx)
 6. ~~Configure Redis for session cache and rate limiting~~ DONE
 7. ~~Set up Docker Compose for local development (Postgres, Redis, Rust backend, TS gateway)~~ DONE
-8. Establish CI pipeline (lint, typecheck, test for all three languages)
+8. ~~Establish CI pipeline (lint, typecheck, test for all three languages)~~ DONE
 
 **Success Criteria:**
 - `cargo build` compiles the Rust workspace without errors
