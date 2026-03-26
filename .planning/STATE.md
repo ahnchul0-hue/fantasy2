@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 02
 status: executing
-last_updated: "2026-03-26T13:14:28Z"
+last_updated: "2026-03-26T13:16:17Z"
 progress:
   total_phases: 10
   completed_phases: 1
@@ -93,9 +93,9 @@ None identified.
 - Fail-open rate limiting strategy when Redis is unavailable (Plan 02-02)
 - Gateway verifies social tokens directly rather than delegating to Rust backend (Plan 02-02)
 - PII protection: birth_date and birth_time values never logged (Plan 02-02)
-- Task 04.2 (Gateway wiring) already implemented by Plan 02-02, no changes needed (Plan 02-04)
-- Reused internal_users.rs validate_internal_key pattern for internal_auth.rs consistency (Plan 02-04)
-- Vitest module-level mocking for clean test isolation (Plan 02-04)
+- AuthNotifierListenable adapter bridges Riverpod to go_router refreshListenable (Plan 02-03)
+- Separate plain Dio for auth endpoints vs interceptor-equipped Dio for protected endpoints (Plan 02-03)
+- Provider override pattern for injecting AuthApiClient with actual Dio instance (Plan 02-03)
 
 ## Performance Metrics
 
@@ -106,8 +106,8 @@ None identified.
 | 01 | 07 | 3 min | 4 | 4 |
 | 01 | 08 | 2 min | 2 | 1 |
 | 02 | 02 | 5 min | 8 | 10 |
-| 02 | 04 | 4 min | 4 | 7 |
+| 02 | 03 | 6 min | 7 | 16 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-26 (Plan 02-04 complete)*
+*Last updated: 2026-03-26 (Plan 02-03 complete)*

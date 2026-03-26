@@ -39,6 +39,13 @@ dependencies:
   sign_in_with_apple: ^6.1.0
   google_sign_in: ^6.2.0
   kakao_flutter_sdk: ^1.9.0
+  flutter_naver_login: ^1.8.0
+
+  # UUID generation
+  uuid: ^4.5.0
+
+  # Toast notifications
+  fluttertoast: ^8.2.0
 
   # Data models
   freezed_annotation: ^2.4.0

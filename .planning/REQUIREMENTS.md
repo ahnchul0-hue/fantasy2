@@ -107,10 +107,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MANSE-04 | Phase 3: 만세력 Core Engine | Pending |
 | MANSE-05 | Phase 3: 만세력 Core Engine | Pending |
 | MANSE-06 | Phase 3: 만세력 Core Engine | Pending |
+<<<<<<< HEAD
 | AUTH-01 | Phase 2: Authentication & User Management | In Progress (backend+gateway 02-01,02-02,02-04) |
 | AUTH-02 | Phase 2: Authentication & User Management | In Progress (backend 02-01) |
 | AUTH-03 | Phase 2: Authentication & User Management | In Progress (backend+gateway 02-04, flutter pending) |
 | AUTH-04 | Phase 2: Authentication & User Management | In Progress (backend+gateway 02-04, flutter pending) |
+=======
+| AUTH-01 | Phase 2: Authentication & User Management | In Progress (backend 02-01, gateway 02-02, flutter 02-03) |
+| AUTH-02 | Phase 2: Authentication & User Management | In Progress (backend 02-01, gateway 02-02, flutter 02-03) |
+| AUTH-03 | Phase 2: Authentication & User Management | In Progress (flutter 02-03 auto-login) |
+| AUTH-04 | Phase 2: Authentication & User Management | In Progress (gateway 02-02, flutter 02-03 logout) |
+>>>>>>> worktree-agent-a3d0d984
 | SAJU-01 | Phase 5: AI Integration & Basic Saju Reading | Pending |
 | SAJU-02 | Phase 8: Content Expansion | Pending |
 | SAJU-03 | Phase 8: Content Expansion | Pending |
