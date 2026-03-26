@@ -8,6 +8,8 @@ import '../../features/auth/application/auth_notifier.dart';
 import '../../features/auth/domain/auth_state.dart';
 import '../../features/auth/presentation/birth_input_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/profile_screen.dart';
+import '../../features/settings/presentation/settings_screen.dart';
 
 /// Listenable adapter that bridges Riverpod auth state to go_router.
 ///
@@ -93,6 +95,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/birth-input',
         name: 'birth-input',
         builder: (context, state) => const BirthInputScreen(),
+      ),
+      GoRoute(
+        path: '/settings',
+        name: 'settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/profile/edit',
+        name: 'profile-edit',
+        builder: (context, state) => const ProfileScreen(),
       ),
     ],
   );
