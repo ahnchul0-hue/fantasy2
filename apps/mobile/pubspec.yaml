@@ -1,0 +1,73 @@
+name: saju_app
+description: "AI-powered Korean fortune-telling (사주) mobile application"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Navigation
+  go_router: ^14.0.0
+
+  # Networking
+  dio: ^5.7.0
+
+  # Animation
+  lottie: ^3.1.0
+
+  # Image handling
+  cached_network_image: ^3.4.0
+
+  # In-app purchases
+  purchases_flutter: ^8.0.0
+
+  # Push notifications
+  firebase_core: ^3.0.0
+  firebase_messaging: ^15.0.0
+  flutter_local_notifications: ^18.0.0
+
+  # Auth
+  flutter_secure_storage: ^9.2.0
+  sign_in_with_apple: ^6.1.0
+  google_sign_in: ^6.2.0
+  kakao_flutter_sdk: ^1.9.0
+
+  # Data models
+  freezed_annotation: ^2.4.0
+  json_annotation: ^4.9.0
+
+  # Utilities
+  intl: ^0.19.0
+  flutter_dotenv: ^5.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Code generation
+  build_runner: ^2.4.0
+  freezed: ^2.5.0
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.6.2
+  riverpod_lint: ^2.6.2
+
+  # Testing
+  mocktail: ^1.0.0
+
+  # Linting
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/lottie/
+    - assets/images/
