@@ -13,3 +13,7 @@ chrono = { workspace = true }
 jsonwebtoken = { workspace = true }
 tracing = { workspace = true }
 thiserror = { workspace = true }
+
+[dev-dependencies]
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "uuid", "json", "migrate"] }
+tokio = { workspace = true }
