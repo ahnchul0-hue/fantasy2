@@ -1,0 +1,29 @@
+# Stage 1: Builder
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package files for dependency caching
+COPY services/gateway/package.json services/gateway/package-lock.json ./
+
+# Install dependencies (deterministic install)
+RUN npm ci
+
+# Copy source and build
+COPY services/gateway/ .
+RUN npm run build
+
+# Stage 2: Runtime
+FROM node:20-alpine AS runtime
+
+WORKDIR /app
+
+# Copy only production artifacts
+COPY --from=builder /app/package.json /app/package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY --from=builder /app/dist ./dist
+
+EXPOSE 3000
+
+CMD ["node", "dist/index.js"]
