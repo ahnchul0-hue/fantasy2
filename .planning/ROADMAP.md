@@ -55,8 +55,8 @@ Phase 1 (Infrastructure)
 2. ~~Set up Rust workspace with Cargo.toml and initial crates: `saju-common`, `saju-api`, `saju-engine`, `saju-user`, `saju-subscription`, `saju-ab`, `saju-image`~~ DONE
 3. ~~Set up TypeScript gateway project with Hono, Zod, tsconfig, ESLint~~ DONE
 4. ~~Set up Flutter project with Riverpod, go_router, Lottie dependency declarations, core theme/constants~~ DONE
-5. ~~Design and create PostgreSQL schema: users, saju_profiles, readings, subscriptions, usage_quotas, ab_experiments tables with migrations (SQLx)~~ DONE
-6. Configure Redis for session cache and rate limiting
+5. Design and create PostgreSQL schema: users, saju_profiles, readings, subscriptions, usage_quotas, ab_experiments tables with migrations (SQLx)
+6. ~~Configure Redis for session cache and rate limiting~~ DONE
 7. Set up Docker Compose for local development (Postgres, Redis, Rust backend, TS gateway)
 8. Establish CI pipeline (lint, typecheck, test for all three languages)
 
