@@ -158,7 +158,7 @@ class SettingsScreen extends ConsumerWidget {
   }) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
         title: Text(allDevices ? '모든 기기 로그아웃' : '로그아웃'),
         content: Text(
           allDevices

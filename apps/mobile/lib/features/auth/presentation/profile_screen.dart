@@ -152,7 +152,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     items: BirthWheelPicker.yearItems,
                     label: '년',
                     selectedIndex: _selectedYearIndex,
-                    onChanged: (index) => setState(() {
+                    onChanged: (int index) => setState(() {
                       _selectedYearIndex = index;
                     }),
                   ),
@@ -160,7 +160,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     items: BirthWheelPicker.monthItems,
                     label: '월',
                     selectedIndex: _selectedMonthIndex,
-                    onChanged: (index) => setState(() {
+                    onChanged: (int index) => setState(() {
                       _selectedMonthIndex = index;
                     }),
                     width: 60,
@@ -169,7 +169,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     items: dayItems,
                     label: '일',
                     selectedIndex: _selectedDayIndex,
-                    onChanged: (index) => setState(() {
+                    onChanged: (int index) => setState(() {
                       _selectedDayIndex = index;
                     }),
                     width: 60,
@@ -179,7 +179,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     label: '시',
                     selectedIndex: _selectedHourIndex,
                     isDisabled: _timeUnknown,
-                    onChanged: (index) => setState(() {
+                    onChanged: (int index) => setState(() {
                       _selectedHourIndex = index;
                     }),
                     width: 60,
@@ -258,7 +258,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ],
           selected: {_birthType},
-          onSelectionChanged: (selected) {
+          onSelectionChanged: (Set<BirthType> selected) {
             setState(() {
               _birthType = selected.first;
               if (_birthType == BirthType.solar) {
@@ -267,12 +267,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             });
           },
           style: ButtonStyle(
-            foregroundColor: WidgetStateProperty.resolveWith((states) {
+            foregroundColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
               return states.contains(WidgetState.selected)
                   ? Colors.white
                   : const Color(0xFFB0B0B0);
             }),
-            backgroundColor: WidgetStateProperty.resolveWith((states) {
+            backgroundColor: WidgetStateProperty.resolveWith((Set<WidgetState> states) {
               return states.contains(WidgetState.selected)
                   ? const Color(0xFF6B3FA0)
                   : Colors.transparent;
@@ -289,7 +289,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       children: [
         Checkbox(
           value: _isLeapMonth,
-          onChanged: (value) {
+          onChanged: (bool? value) {
             setState(() {
               _isLeapMonth = value ?? false;
             });
@@ -315,7 +315,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         FilterChip(
           label: const Text('시간 모름'),
           selected: _timeUnknown,
-          onSelected: (selected) {
+          onSelected: (bool selected) {
             setState(() {
               _timeUnknown = selected;
             });
@@ -352,7 +352,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   child: Text('남', textAlign: TextAlign.center),
                 ),
                 selected: _gender == Gender.male,
-                onSelected: (selected) {
+                onSelected: (bool selected) {
                   setState(() {
                     _gender = selected ? Gender.male : null;
                   });
@@ -374,7 +374,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   child: Text('여', textAlign: TextAlign.center),
                 ),
                 selected: _gender == Gender.female,
-                onSelected: (selected) {
+                onSelected: (bool selected) {
                   setState(() {
                     _gender = selected ? Gender.female : null;
                   });
