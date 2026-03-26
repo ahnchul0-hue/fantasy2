@@ -167,7 +167,7 @@ impl HeavenlyStem {
     /// Returns the Yin-Yang polarity of this stem.
     /// Even indices (0,2,4,6,8) are Yang; odd indices (1,3,5,7,9) are Yin.
     pub fn yinyang(&self) -> YinYang {
-        if self.index() % 2 == 0 {
+        if self.index().is_multiple_of(2) {
             YinYang::Yang
         } else {
             YinYang::Yin
@@ -312,7 +312,7 @@ impl EarthlyBranch {
     /// - Yang: 子(0), 寅(2), 辰(4), 午(6), 申(8), 戌(10)
     /// - Yin:  丑(1), 卯(3), 巳(5), 未(7), 酉(9), 亥(11)
     pub fn yinyang(&self) -> YinYang {
-        if self.index() % 2 == 0 {
+        if self.index().is_multiple_of(2) {
             YinYang::Yang
         } else {
             YinYang::Yin
@@ -356,6 +356,172 @@ impl fmt::Display for EarthlyBranch {
         };
         write!(f, "{hanja}")
     }
+}
+
+// ---------------------------------------------------------------------------
+// GanZhi (간지/干支) - Stem-Branch pair
+// ---------------------------------------------------------------------------
+
+/// A Heavenly Stem + Earthly Branch pair (간지/干支).
+///
+/// The 60 GanZhi cycle (60간지/六十甲子) is formed by pairing stems and branches
+/// that share the same parity (both even-indexed or both odd-indexed).
+/// This gives exactly 60 unique combinations.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct GanZhi {
+    pub stem: HeavenlyStem,
+    pub branch: EarthlyBranch,
+}
+
+impl GanZhi {
+    /// Create a `GanZhi` from its 60-cycle index (0..59).
+    ///
+    /// Index 0 = 甲子 (Gap-Ja), index 1 = 乙丑 (Eul-Chuk), ..., index 59 = 癸亥 (Gye-Hae).
+    /// Wraps via `idx % 60`.
+    pub fn from_index(idx: usize) -> Self {
+        let idx = idx % 60;
+        GanZhi {
+            stem: HeavenlyStem::from_index(idx),
+            branch: EarthlyBranch::from_index(idx),
+        }
+    }
+
+    /// Compute the 60-cycle index (0..59) from this stem-branch pair.
+    ///
+    /// Uses the Chinese Remainder Theorem:
+    /// `index = (6 * stem_idx - 5 * branch_idx) mod 60`
+    ///
+    /// # Panics
+    /// Does not panic -- the modular arithmetic always produces a valid index.
+    /// However, note that only pairs with matching parity (both even or both odd)
+    /// represent valid 60-cycle entries.
+    pub fn index(&self) -> usize {
+        let s = self.stem.index() as isize;
+        let b = self.branch.index() as isize;
+        ((6 * s - 5 * b) % 60 + 60) as usize % 60
+    }
+
+    /// Returns `true` if this is a valid 60-cycle combination.
+    ///
+    /// Valid pairs have matching parity: both stem and branch indices
+    /// are either even or both odd.
+    pub fn is_valid(&self) -> bool {
+        self.stem.index().is_multiple_of(2) == self.branch.index().is_multiple_of(2)
+    }
+}
+
+impl fmt::Display for GanZhi {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}{}", self.stem, self.branch)
+    }
+}
+
+// ---------------------------------------------------------------------------
+// FourPillars (사주팔자/四柱八字)
+// ---------------------------------------------------------------------------
+
+/// The Four Pillars of Destiny (사주팔자/四柱八字).
+///
+/// Each pillar is a GanZhi (stem-branch pair):
+/// - Year pillar (년주) - determined by birth year relative to 입춘
+/// - Month pillar (월주) - determined by birth month relative to 절기
+/// - Day pillar (일주) - determined by birth date
+/// - Hour pillar (시주) - determined by birth hour (optional if unknown)
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FourPillars {
+    /// Year pillar (년주/年柱)
+    pub year: GanZhi,
+    /// Month pillar (월주/月柱)
+    pub month: GanZhi,
+    /// Day pillar (일주/日柱)
+    pub day: GanZhi,
+    /// Hour pillar (시주/時柱) - None if birth time is unknown
+    pub hour: Option<GanZhi>,
+}
+
+impl fmt::Display for FourPillars {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.hour {
+            Some(hour) => write!(f, "{} {} {} {}", self.year, self.month, self.day, hour),
+            None => write!(f, "{} {} {} ??", self.year, self.month, self.day),
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// LunarDate (음력 날짜)
+// ---------------------------------------------------------------------------
+
+/// A lunar calendar date (음력 날짜).
+///
+/// Korean lunar calendar dates include year, month (1-12), day (1-30),
+/// and a flag indicating if this is a leap month (윤달).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct LunarDate {
+    /// Lunar year
+    pub year: i32,
+    /// Lunar month (1..=12)
+    pub month: u8,
+    /// Lunar day (1..=30)
+    pub day: u8,
+    /// Whether this month is a leap month (윤달)
+    pub is_leap_month: bool,
+}
+
+impl fmt::Display for LunarDate {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let leap = if self.is_leap_month { "(윤)" } else { "" };
+        write!(
+            f,
+            "음력 {}년 {}월{} {}일",
+            self.year, self.month, leap, self.day
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------
+// SajuResult (사주 분석 결과)
+// ---------------------------------------------------------------------------
+
+/// Complete result of a 사주 calculation.
+///
+/// Combines the four pillars with the original dates and timezone context.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SajuResult {
+    /// The four pillars (사주팔자)
+    pub pillars: FourPillars,
+    /// The lunar date corresponding to the birth date
+    pub lunar_date: LunarDate,
+    /// The solar (Gregorian) birth date
+    pub solar_date: chrono::NaiveDate,
+    /// The birth time (None if unknown)
+    pub birth_time: Option<chrono::NaiveTime>,
+    /// Timezone context note, e.g. "KST(UTC+9)" or "JST(UTC+9)"
+    pub timezone_note: String,
+}
+
+// ---------------------------------------------------------------------------
+// SajuError (사주 계산 오류)
+// ---------------------------------------------------------------------------
+
+/// Errors that can occur during 사주 calculation.
+#[derive(Debug, Clone, thiserror::Error)]
+pub enum SajuError {
+    /// Birth year is outside the supported range (1940-2100)
+    #[error("Date out of range: year {year} is outside supported range 1940-2100")]
+    DateOutOfRange { year: i32 },
+
+    /// The specified lunar date does not exist
+    #[error("Invalid lunar date: {year}-{month:02}-{day:02}")]
+    InvalidLunarDate { year: i32, month: u8, day: u8 },
+
+    /// The specified leap month does not exist in that year
+    #[error("Leap month not found: {year}-{month:02} has no leap month")]
+    LeapMonthNotFound { year: i32, month: u8 },
+
+    /// General conversion error
+    #[error("Conversion error: {0}")]
+    ConversionError(String),
 }
 
 // ---------------------------------------------------------------------------
@@ -555,5 +721,168 @@ mod tests {
         assert_eq!(EarthlyBranch::Ja.korean_name(), "자");
         assert_eq!(EarthlyBranch::Chuk.korean_name(), "축");
         assert_eq!(EarthlyBranch::Hae.korean_name(), "해");
+    }
+
+    // -- GanZhi tests --
+
+    #[test]
+    fn ganzhi_from_index_known_values() {
+        // Index 0: 甲子
+        let gz0 = GanZhi::from_index(0);
+        assert_eq!(gz0.stem, HeavenlyStem::Gap);
+        assert_eq!(gz0.branch, EarthlyBranch::Ja);
+
+        // Index 1: 乙丑
+        let gz1 = GanZhi::from_index(1);
+        assert_eq!(gz1.stem, HeavenlyStem::Eul);
+        assert_eq!(gz1.branch, EarthlyBranch::Chuk);
+
+        // Index 59: 癸亥
+        let gz59 = GanZhi::from_index(59);
+        assert_eq!(gz59.stem, HeavenlyStem::Gye);
+        assert_eq!(gz59.branch, EarthlyBranch::Hae);
+
+        // Index 36: 庚子 (stem=6=Gyeong, branch=0=Ja because 36%12=0)
+        let gz36 = GanZhi::from_index(36);
+        assert_eq!(gz36.stem, HeavenlyStem::Gyeong);
+        assert_eq!(gz36.branch, EarthlyBranch::Ja);
+    }
+
+    #[test]
+    fn ganzhi_from_index_wraps_at_60() {
+        assert_eq!(GanZhi::from_index(60), GanZhi::from_index(0));
+        assert_eq!(GanZhi::from_index(61), GanZhi::from_index(1));
+    }
+
+    #[test]
+    fn ganzhi_index_roundtrip_all_60() {
+        for i in 0..60 {
+            let gz = GanZhi::from_index(i);
+            assert_eq!(
+                gz.index(),
+                i,
+                "GanZhi::from_index({}).index() should be {}, got {} (stem={}, branch={})",
+                i,
+                i,
+                gz.index(),
+                gz.stem.index(),
+                gz.branch.index()
+            );
+        }
+    }
+
+    #[test]
+    fn ganzhi_all_valid() {
+        // All 60 GanZhi from from_index should be valid
+        for i in 0..60 {
+            assert!(GanZhi::from_index(i).is_valid());
+        }
+    }
+
+    #[test]
+    fn ganzhi_invalid_pair() {
+        // Gap(0, Yang) + Chuk(1, Yin) = mismatched parity = invalid
+        let invalid = GanZhi {
+            stem: HeavenlyStem::Gap,
+            branch: EarthlyBranch::Chuk,
+        };
+        assert!(!invalid.is_valid());
+    }
+
+    #[test]
+    fn ganzhi_display() {
+        assert_eq!(format!("{}", GanZhi::from_index(0)), "甲子");
+        assert_eq!(format!("{}", GanZhi::from_index(1)), "乙丑");
+        assert_eq!(format!("{}", GanZhi::from_index(59)), "癸亥");
+    }
+
+    // -- FourPillars tests --
+
+    #[test]
+    fn four_pillars_with_hour() {
+        let pillars = FourPillars {
+            year: GanZhi::from_index(0),   // 甲子
+            month: GanZhi::from_index(2),  // 丙寅
+            day: GanZhi::from_index(6),    // 庚午
+            hour: Some(GanZhi::from_index(8)), // 壬申
+        };
+        assert_eq!(pillars.hour, Some(GanZhi::from_index(8)));
+        assert_eq!(format!("{}", pillars), "甲子 丙寅 庚午 壬申");
+    }
+
+    #[test]
+    fn four_pillars_without_hour() {
+        let pillars = FourPillars {
+            year: GanZhi::from_index(0),
+            month: GanZhi::from_index(2),
+            day: GanZhi::from_index(6),
+            hour: None,
+        };
+        assert_eq!(pillars.hour, None);
+        assert_eq!(format!("{}", pillars), "甲子 丙寅 庚午 ??");
+    }
+
+    // -- LunarDate tests --
+
+    #[test]
+    fn lunar_date_display() {
+        let ld = LunarDate {
+            year: 1984,
+            month: 3,
+            day: 15,
+            is_leap_month: false,
+        };
+        assert_eq!(format!("{}", ld), "음력 1984년 3월 15일");
+    }
+
+    #[test]
+    fn lunar_date_leap_month_display() {
+        let ld = LunarDate {
+            year: 2023,
+            month: 2,
+            day: 1,
+            is_leap_month: true,
+        };
+        assert_eq!(format!("{}", ld), "음력 2023년 2월(윤) 1일");
+    }
+
+    // -- SajuError tests --
+
+    #[test]
+    fn saju_error_date_out_of_range() {
+        let err = SajuError::DateOutOfRange { year: 1939 };
+        let msg = format!("{}", err);
+        assert!(msg.contains("1939"));
+        assert!(msg.contains("out of range"));
+    }
+
+    #[test]
+    fn saju_error_invalid_lunar_date() {
+        let err = SajuError::InvalidLunarDate {
+            year: 2024,
+            month: 13,
+            day: 1,
+        };
+        let msg = format!("{}", err);
+        assert!(msg.contains("2024"));
+        assert!(msg.contains("13"));
+    }
+
+    #[test]
+    fn saju_error_leap_month_not_found() {
+        let err = SajuError::LeapMonthNotFound {
+            year: 2024,
+            month: 5,
+        };
+        let msg = format!("{}", err);
+        assert!(msg.contains("2024"));
+        assert!(msg.contains("leap month"));
+    }
+
+    #[test]
+    fn saju_error_conversion() {
+        let err = SajuError::ConversionError("test error".to_string());
+        let msg = format!("{}", err);
+        assert!(msg.contains("test error"));
     }
 }
