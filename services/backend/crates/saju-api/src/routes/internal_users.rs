@@ -44,7 +44,9 @@ async fn find_or_create(
 }
 
 /// GET /internal/users/:id
-/// Retrieves a user by UUID
+/// Retrieves a user by UUID.
+/// PII protection: user birth data is not logged.
+#[tracing::instrument(skip(state, headers), fields(user_id = %id))]
 async fn get_user(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -61,7 +63,9 @@ async fn get_user(
 }
 
 /// PUT /internal/users/:id/profile
-/// Updates a user's birth profile information
+/// Updates a user's birth profile information.
+/// PII protection: birth_date and birth_time values are never logged.
+#[tracing::instrument(skip(state, headers, input), fields(user_id = %id))]
 async fn update_profile(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -70,7 +74,13 @@ async fn update_profile(
 ) -> Result<Json<User>, AppError> {
     validate_internal_key(&headers, &state.config.internal_api_key)?;
 
-    tracing::info!(user_id = %id, "update user profile");
+    tracing::info!(
+        user_id = %id,
+        birth_type = %input.birth_type,
+        has_birth_date = input.birth_date.is_some(),
+        has_birth_time = input.birth_time.is_some(),
+        "updating user profile"
+    );
 
     let user = state.user_repo.update_profile(UserId(id), input).await?;
     Ok(Json(user))

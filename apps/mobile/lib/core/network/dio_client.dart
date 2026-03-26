@@ -41,14 +41,36 @@ Dio createDio({
     ),
   );
 
-  // Add logging interceptor in debug mode
+  // Add PII-safe logging interceptor in debug mode.
+  // birth_date and birth_time values are redacted from request/response logs.
   if (kDebugMode) {
     dio.interceptors.add(
       LogInterceptor(
         requestBody: true,
         responseBody: true,
         error: true,
-        logPrint: (obj) => debugPrint(obj.toString()),
+        logPrint: (obj) {
+          final text = obj.toString();
+          // Redact PII fields: birth_date and birth_time values
+          final redacted = text
+              .replaceAll(
+                RegExp(r'"birth_date"\s*:\s*"[^"]*"'),
+                '"birth_date": "[REDACTED]"',
+              )
+              .replaceAll(
+                RegExp(r'"birth_time"\s*:\s*"[^"]*"'),
+                '"birth_time": "[REDACTED]"',
+              )
+              .replaceAll(
+                RegExp(r'birth_date=[^&\s,}]*'),
+                'birth_date=[REDACTED]',
+              )
+              .replaceAll(
+                RegExp(r'birth_time=[^&\s,}]*'),
+                'birth_time=[REDACTED]',
+              );
+          debugPrint(redacted);
+        },
       ),
     );
   }
