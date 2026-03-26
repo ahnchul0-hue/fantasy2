@@ -1,0 +1,46 @@
+# Version control
+.git
+.gitignore
+
+# IDE and editor
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flutter app (not needed for backend/gateway Docker builds)
+services/app/
+
+# Node.js
+**/node_modules/
+**/dist/
+
+# Rust build artifacts
+**/target/
+
+# Docker
+docker-compose.yml
+docker-compose.override.yml
+
+# Planning and docs
+.planning/
+*.md
+
+# Environment files (secrets)
+.env
+.env.*
+!.env.example
+
+# CI/CD
+.github/
+
+# Infrastructure (except docker directory)
+infra/k8s/
+
+# Coverage
+coverage/
+lcov.info
