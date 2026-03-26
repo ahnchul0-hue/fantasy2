@@ -75,8 +75,8 @@ Phase 1 (Infrastructure)
 
 **Requirements:** AUTH-01, AUTH-02, AUTH-03, AUTH-04
 
-**Plans:**
-1. Implement Rust user service: registration, profile CRUD, session token generation (saju-user crate)
+**Plans:** (1/8 complete)
+1. ~~Implement Rust user service: registration, profile CRUD, session token generation (saju-user crate)~~ DONE
 2. Integrate Kakao OAuth2 login flow (gateway handles OAuth redirect, Rust stores user)
 3. Integrate Naver OAuth2 login flow
 4. Integrate Apple Sign-In flow
