@@ -36,6 +36,9 @@ tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 # Redis
 redis = { version = "1.0", features = ["tokio-comp", "connection-manager"] }
 
+# Auth
+jsonwebtoken = "9"
+
 # Utilities
 uuid = { version = "1", features = ["v4", "serde"] }
 thiserror = "2"
