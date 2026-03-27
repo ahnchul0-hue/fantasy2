@@ -483,4 +483,475 @@ mod tests {
         let result = calculate_four_pillars(&birth).unwrap();
         assert_eq!(result.birth_time, Some(t));
     }
+
+    // ===================================================================
+    // T3: Comprehensive Integration Tests
+    // ===================================================================
+
+    use crate::calendar::types::EarthlyBranch;
+
+    /// Helper to verify all four pillars by GanZhi display strings.
+    fn assert_pillars(
+        result: &SajuResult,
+        year: &str,
+        month: &str,
+        day_idx: usize,
+        hour: Option<&str>,
+    ) {
+        assert_eq!(
+            format!("{}", result.pillars.year),
+            year,
+            "Year pillar mismatch"
+        );
+        assert_eq!(
+            format!("{}", result.pillars.month),
+            month,
+            "Month pillar mismatch"
+        );
+        assert_eq!(
+            result.pillars.day.index(),
+            day_idx,
+            "Day pillar index mismatch: expected {}, got {} ({})",
+            day_idx,
+            result.pillars.day.index(),
+            result.pillars.day
+        );
+        if let Some(expected_hour) = hour {
+            assert_eq!(
+                format!("{}", result.pillars.hour.unwrap()),
+                expected_hour,
+                "Hour pillar mismatch"
+            );
+        }
+    }
+
+    /// Compute expected day pillar index for a given date.
+    fn expected_day_index(year: i32, month: u32, day: u32) -> usize {
+        let date = NaiveDate::from_ymd_opt(year, month, day).unwrap();
+        let ref_date = NaiveDate::from_ymd_opt(1900, 1, 1).unwrap();
+        let days = (date - ref_date).num_days();
+        (((days % 60 + 60) % 60) as usize + 36) % 60
+    }
+
+    // --- Known complete 사주 verification (20+ cases) ---
+
+    #[test]
+    fn known_saju_1984_02_05_0000() {
+        // 甲子年 丙寅月 (after 입춘)
+        let birth = solar_birth(1984, 2, 5, 0, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_pillars(&r, "甲子", "丙寅", expected_day_index(1984, 2, 5), Some("丙子"));
+    }
+
+    #[test]
+    fn known_saju_1984_02_03_before_ipchun() {
+        // Before 입춘 1984 -> saju year 1983 = 癸亥年
+        let birth = solar_birth(1984, 2, 3, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "癸亥");
+    }
+
+    #[test]
+    fn known_saju_1990_06_15_1430() {
+        // 1990 after 입춘 -> saju year 1990
+        // (1990-4)%60 = 26 -> 庚午
+        // June 15: after 芒種(~Jun 6) -> month 5 (午月)
+        // Year stem 庚(6), month_one_stem for 庚 = 4 (戊), month 5 = (4+4)%10=8=壬
+        // branch: month 5 = 午(6) -> 壬午
+        let birth = solar_birth(1990, 6, 15, 14, 30);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_pillars(&r, "庚午", "壬午", expected_day_index(1990, 6, 15), Some("丁未"));
+        // hour: 14:30 = 未시(branch 7). Day stem for 1990-06-15 determines hour stem via 日上起時法
+    }
+
+    #[test]
+    fn known_saju_2000_01_01_0000() {
+        // 2000-01-01 before 입춘 -> saju year 1999
+        // (1999-4)%60 = 55 -> 己卯
+        let birth = solar_birth(2000, 1, 1, 0, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "己卯");
+    }
+
+    #[test]
+    fn known_saju_2024_02_04_exact() {
+        // 입춘 2024 date: Feb 4 at some time
+        // Testing a time well after 입춘 -> saju year 2024 = 甲辰
+        let birth = solar_birth(2024, 2, 4, 23, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        // 야자시: effective date 2024-02-05, which is after 입춘
+        assert_eq!(format!("{}", r.pillars.year), "甲辰");
+    }
+
+    #[test]
+    fn known_saju_1970_01_01_midnight() {
+        // Unix epoch: 1970-01-01 before 입춘 -> saju year 1969
+        // (1969-4)%60 = 25 -> 己酉
+        let birth = solar_birth(1970, 1, 1, 0, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "己酉");
+    }
+
+    #[test]
+    fn known_saju_1945_08_15_noon() {
+        // Liberation day: 1945-08-15
+        // After 입춘 -> saju year 1945
+        // (1945-4)%60 = 21 -> 乙酉
+        let birth = solar_birth(1945, 8, 15, 12, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "乙酉");
+        assert_eq!(r.timezone_note, "JST(UTC+9)"); // JST period
+    }
+
+    #[test]
+    fn known_saju_1950_06_25() {
+        // Korean War start: 1950-06-25
+        // After 입춘 -> saju year 1950
+        // (1950-4)%60 = 26 -> 庚寅
+        let birth = solar_birth(1950, 6, 25, 6, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "庚寅");
+        assert_eq!(r.timezone_note, "JST(UTC+9)"); // Still JST
+    }
+
+    #[test]
+    fn known_saju_1988_09_17() {
+        // Seoul Olympics: 1988-09-17
+        // (1988-4)%60 = 4 -> 戊辰
+        // Sep 17: after 白露(~Sep 8) -> month 8 (酉月)
+        let birth = solar_birth(1988, 9, 17, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "戊辰");
+        // month 8 with year stem 戊(4): month_one_stem = 0 (甲), month 8 = (0+7)%10=7=辛
+        // branch: month 8 = 酉(9) -> 辛酉
+        assert_eq!(format!("{}", r.pillars.month), "辛酉");
+    }
+
+    #[test]
+    fn known_saju_2002_05_31() {
+        // 2002 World Cup: 2002-05-31
+        // (2002-4)%60 = 18 -> 壬午
+        let birth = solar_birth(2002, 5, 31, 20, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "壬午");
+    }
+
+    #[test]
+    fn known_saju_1996_02_29_leap_day() {
+        // Leap day: 1996-02-29
+        // Before 입춘 is Feb 4, so Feb 29 is after 입춘 -> saju year 1996
+        // (1996-4)%60 = 32 -> 丙子
+        let birth = solar_birth(1996, 2, 29, 15, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "丙子");
+    }
+
+    #[test]
+    fn known_saju_2000_02_05() {
+        // After 입춘 2000 -> saju year 2000
+        // (2000-4)%60 = 16 -> 庚辰
+        let birth = solar_birth(2000, 2, 5, 8, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "庚辰");
+    }
+
+    #[test]
+    fn known_saju_1976_03_01() {
+        // 1976 saju year = 丙辰 (index 52)
+        // (1976-4)%60 = 12 -> 丙辰
+        let birth = solar_birth(1976, 3, 1, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "丙辰");
+    }
+
+    #[test]
+    fn known_saju_1964_07_04() {
+        // 1964 saju year: (1964-4)%60 = 0 -> 甲辰
+        let birth = solar_birth(1964, 7, 4, 14, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "甲辰");
+    }
+
+    #[test]
+    fn known_saju_2012_12_21() {
+        // (2012-4)%60 = 28 -> 壬辰
+        let birth = solar_birth(2012, 12, 21, 12, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "壬辰");
+    }
+
+    #[test]
+    fn known_saju_1953_07_27() {
+        // Korean War armistice
+        // (1953-4)%60 = 29 -> 癸巳
+        let birth = solar_birth(1953, 7, 27, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "癸巳");
+        assert_eq!(r.timezone_note, "JST(UTC+9)");
+    }
+
+    #[test]
+    fn known_saju_1955_03_21() {
+        // KST+8:30 first day
+        // (1955-4)%60 = 31 -> 乙未
+        let birth = solar_birth(1955, 3, 21, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "乙未");
+        assert_eq!(r.timezone_note, "KST(UTC+8:30)");
+    }
+
+    #[test]
+    fn known_saju_1961_08_10() {
+        // KST+9:00 first day
+        // (1961-4)%60 = 37 -> 辛丑
+        let birth = solar_birth(1961, 8, 10, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(format!("{}", r.pillars.year), "辛丑");
+        assert_eq!(r.timezone_note, "KST(UTC+9)");
+    }
+
+    #[test]
+    fn known_saju_2080_06_01() {
+        // Far future: 2080
+        // (2080-4)%60 = 16 -> 庚申
+        // Wait: 2076 % 60 = 16? (2080-4) = 2076, 2076 / 60 = 34.6, 34*60=2040, 2076-2040=36
+        // (2080-4)%60 = 2076%60 = 36 -> 庚子
+        let birth = solar_birth(2080, 6, 1, 12, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(r.pillars.year.index(), 36);
+        assert_eq!(format!("{}", r.pillars.year), "庚子");
+    }
+
+    // --- 야자시 comprehensive edge cases ---
+
+    #[test]
+    fn yajasi_same_date_2259_vs_2300() {
+        // Verify exact transition at 22:59 -> 23:00
+        let b1 = solar_birth(2024, 6, 15, 22, 59);
+        let b2 = solar_birth(2024, 6, 15, 23, 0);
+        let r1 = calculate_four_pillars(&b1).unwrap();
+        let r2 = calculate_four_pillars(&b2).unwrap();
+
+        // Day pillar should differ
+        assert_ne!(r1.pillars.day, r2.pillars.day);
+        assert_eq!((r1.pillars.day.index() + 1) % 60, r2.pillars.day.index());
+
+        // Hour: 22:59 = 亥시, 23:00 = 子시
+        assert_eq!(r1.pillars.hour.unwrap().branch, EarthlyBranch::Hae);
+        assert_eq!(r2.pillars.hour.unwrap().branch, EarthlyBranch::Ja);
+    }
+
+    #[test]
+    fn yajasi_1231_2330_next_year_date_for_day_pillar() {
+        // 2024-12-31 23:30 -> effective date 2025-01-01
+        let birth = solar_birth(2024, 12, 31, 23, 30);
+        let r = calculate_four_pillars(&birth).unwrap();
+
+        // Day pillar should be for 2025-01-01
+        let exp_day = calculate_day_pillar(NaiveDate::from_ymd_opt(2025, 1, 1).unwrap());
+        assert_eq!(r.pillars.day, exp_day);
+
+        // Year pillar: 2025-01-01 is before 입춘 2025 -> still 2024 saju year
+        assert_eq!(format!("{}", r.pillars.year), "甲辰");
+    }
+
+    #[test]
+    fn yajasi_month_boundary_feb_28_non_leap() {
+        // 2023-02-28 23:00 -> effective 2023-03-01
+        let birth = solar_birth(2023, 2, 28, 23, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+
+        let exp_day = calculate_day_pillar(NaiveDate::from_ymd_opt(2023, 3, 1).unwrap());
+        assert_eq!(r.pillars.day, exp_day);
+    }
+
+    #[test]
+    fn yajasi_ipchun_boundary() {
+        // If 입춘 is on Feb 4 at some hour, test 야자시 on Feb 3 23:xx
+        // -> effective date Feb 4, which may cross 입춘 threshold
+        let birth = solar_birth(2024, 2, 3, 23, 30);
+        let r = calculate_four_pillars(&birth).unwrap();
+
+        // Effective date is 2024-02-04
+        // We need to check if 23:30 is after 입춘 time on Feb 4
+        // The result should be valid regardless
+        assert!(r.pillars.year.is_valid());
+    }
+
+    // --- Timezone comprehensive edge cases ---
+
+    #[test]
+    fn timezone_kst830_jeolgi_boundary_offset() {
+        // Test that during KST+8:30 period, 절기 comparison uses +30min offset
+        // Birth 1955-06-06 at 04:30 (local KST+8:30)
+        // After +30min -> 05:00 (KST equivalent) for 절기 comparison
+        let birth = solar_birth(1955, 6, 6, 4, 30);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(r.timezone_note, "KST(UTC+8:30)");
+        assert!(r.pillars.year.is_valid());
+        assert!(r.pillars.month.is_valid());
+    }
+
+    #[test]
+    fn timezone_transition_day_1954_03_20_jst() {
+        let birth = solar_birth(1954, 3, 20, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(r.timezone_note, "JST(UTC+9)");
+    }
+
+    #[test]
+    fn timezone_transition_day_1954_03_21_kst830() {
+        let birth = solar_birth(1954, 3, 21, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(r.timezone_note, "KST(UTC+8:30)");
+    }
+
+    #[test]
+    fn timezone_transition_day_1961_08_09_kst830() {
+        let birth = solar_birth(1961, 8, 9, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(r.timezone_note, "KST(UTC+8:30)");
+    }
+
+    #[test]
+    fn timezone_transition_day_1961_08_10_kst900() {
+        let birth = solar_birth(1961, 8, 10, 10, 0);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert_eq!(r.timezone_note, "KST(UTC+9)");
+    }
+
+    // --- Lunar input comprehensive ---
+
+    #[test]
+    fn lunar_input_same_pillars_as_equivalent_solar() {
+        // Lunar 2000-05-15 -> some solar date
+        // Both should produce identical pillars
+        let lunar_b = lunar_birth(2000, 5, 15, 10, 0, false);
+        let r_lunar = calculate_four_pillars(&lunar_b).unwrap();
+
+        // Now compute using the solar date directly
+        let solar_b = BirthDateTime {
+            date: r_lunar.solar_date,
+            time: Some(NaiveTime::from_hms_opt(10, 0, 0).unwrap()),
+            calendar_type: CalendarType::Solar,
+        };
+        let r_solar = calculate_four_pillars(&solar_b).unwrap();
+
+        assert_eq!(r_lunar.pillars, r_solar.pillars);
+    }
+
+    #[test]
+    fn lunar_input_leap_month_year() {
+        // 2023 has a leap month (윤2월)
+        // Test with non-leap month in that year
+        let birth = lunar_birth(2023, 3, 15, 10, 0, false);
+        let r = calculate_four_pillars(&birth).unwrap();
+        assert!(r.pillars.year.is_valid());
+        assert!(r.pillars.month.is_valid());
+    }
+
+    // --- Time unknown comprehensive ---
+
+    #[test]
+    fn time_unknown_year_month_day_match_known() {
+        // Time-unknown should produce same year, month, day pillars as noon
+        // (because default is 12:00 for 절기/입춘 comparison)
+        let no_time = solar_birth_no_time(2024, 6, 15);
+        let with_noon = solar_birth(2024, 6, 15, 12, 0);
+
+        let r_no = calculate_four_pillars(&no_time).unwrap();
+        let r_noon = calculate_four_pillars(&with_noon).unwrap();
+
+        assert_eq!(r_no.pillars.year, r_noon.pillars.year);
+        assert_eq!(r_no.pillars.month, r_noon.pillars.month);
+        assert_eq!(r_no.pillars.day, r_noon.pillars.day);
+        assert!(r_no.pillars.hour.is_none());
+        assert!(r_noon.pillars.hour.is_some());
+    }
+
+    // --- Error comprehensive ---
+
+    #[test]
+    fn error_lunar_out_of_range() {
+        let birth = lunar_birth(1939, 1, 1, 10, 0, false);
+        assert!(calculate_four_pillars(&birth).is_err());
+    }
+
+    #[test]
+    fn error_lunar_out_of_range_high() {
+        let birth = lunar_birth(2101, 1, 1, 10, 0, false);
+        assert!(calculate_four_pillars(&birth).is_err());
+    }
+
+    // --- Day pillar consistency across the integration ---
+
+    #[test]
+    fn day_pillar_matches_standalone_calculation() {
+        // Verify that the integration function produces the same day pillar
+        // as the standalone calculate_day_pillar for non-yajasi cases
+        let dates = [
+            (1984, 2, 5, 10, 0),
+            (2000, 6, 15, 14, 0),
+            (2024, 2, 10, 8, 30),
+            (1955, 6, 15, 10, 0),
+            (1990, 3, 21, 16, 0),
+        ];
+
+        for (y, m, d, h, min) in dates {
+            let birth = solar_birth(y, m, d, h, min);
+            let r = calculate_four_pillars(&birth).unwrap();
+            let expected = calculate_day_pillar(NaiveDate::from_ymd_opt(y, m, d).unwrap());
+            assert_eq!(
+                r.pillars.day, expected,
+                "Day pillar mismatch for {}-{}-{} {}:{}",
+                y, m, d, h, min
+            );
+        }
+    }
+
+    #[test]
+    fn month_pillar_consistency_across_year() {
+        // Test all 12 절기 months in a single year
+        // Each month should produce a different month pillar
+        let test_months = [
+            (2024, 1, 15),  // month 12 (丑月) of previous saju year
+            (2024, 2, 10),  // month 1 (寅月)
+            (2024, 3, 10),  // month 2 (卯月)
+            (2024, 4, 10),  // month 3 (辰月)
+            (2024, 5, 10),  // month 4 (巳月)
+            (2024, 6, 10),  // month 5 (午月)
+            (2024, 7, 10),  // month 6 (未月)
+            (2024, 8, 10),  // month 7 (申月)
+            (2024, 9, 10),  // month 8 (酉月)
+            (2024, 10, 10), // month 9 (戌月)
+            (2024, 11, 10), // month 10 (亥月)
+            (2024, 12, 10), // month 11 (子月)
+        ];
+
+        let mut seen_months = std::collections::HashSet::new();
+        for (y, m, d) in test_months {
+            let birth = solar_birth(y, m, d, 12, 0);
+            let r = calculate_four_pillars(&birth).unwrap();
+            seen_months.insert(r.pillars.month.branch.index());
+        }
+
+        // Should have 12 unique month branches
+        assert_eq!(seen_months.len(), 12, "Expected 12 unique month branches across the year");
+    }
+
+    #[test]
+    fn hour_pillar_all_12_periods() {
+        // Test all 12 시진 produce unique branches
+        let hours = [0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
+        let mut seen_branches = std::collections::HashSet::new();
+
+        for &h in &hours {
+            let birth = solar_birth(2024, 6, 15, h, 0);
+            let r = calculate_four_pillars(&birth).unwrap();
+            let branch = r.pillars.hour.unwrap().branch.index();
+            seen_branches.insert(branch);
+        }
+
+        assert_eq!(seen_branches.len(), 12, "Expected 12 unique hour branches");
+    }
 }

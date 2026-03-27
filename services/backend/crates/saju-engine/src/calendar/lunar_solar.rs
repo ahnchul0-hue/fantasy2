@@ -85,7 +85,7 @@ pub fn solar_to_lunar(solar_date: NaiveDate) -> Result<LunarDate, SajuError> {
 
     // Walk through months to find which month/day
     let year_info = get_lunar_year(lunar_year)?;
-    let (month, is_leap) = find_month_in_year(&year_info, &mut remaining);
+    let (month, is_leap) = find_month_in_year(year_info, &mut remaining);
 
     Ok(LunarDate {
         year: lunar_year,
