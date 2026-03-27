@@ -179,6 +179,7 @@ pub(crate) struct ApiResponseBody {
 
 /// Content block in an API response.
 #[derive(Debug, Deserialize)]
+#[allow(dead_code)]
 pub(crate) struct ApiContentBlock {
     #[serde(rename = "type")]
     pub block_type: String,

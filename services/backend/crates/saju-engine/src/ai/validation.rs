@@ -9,7 +9,7 @@
 //! - **WARN**: Day stem referenced but few other references
 //! - **FAIL**: Day stem not referenced, or contradictory element claims detected
 
-use crate::calendar::types::{EarthlyBranch, FiveElement, FourPillars, HeavenlyStem};
+use crate::calendar::types::{FiveElement, FourPillars, HeavenlyStem};
 
 // ---------------------------------------------------------------------------
 // ValidationResult
@@ -234,7 +234,7 @@ fn check_contradictions(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::calendar::types::GanZhi;
+    use crate::calendar::types::{EarthlyBranch, GanZhi};
 
     /// Create FourPillars with the given day stem for testing.
     fn make_pillars(

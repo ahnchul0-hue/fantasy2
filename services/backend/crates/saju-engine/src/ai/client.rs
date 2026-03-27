@@ -15,12 +15,11 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use futures_util::StreamExt;
-use reqwest::StatusCode;
 
 use super::sse_parser::SseLineParser;
 use super::types::{
-    ApiContentBlock, ApiMessage, ApiRequestBody, ApiResponseBody, ApiUsage, ClaudeConfig,
-    ClaudeError, ClaudeRequest, ClaudeResponse, SseEvent,
+    ApiMessage, ApiRequestBody, ApiResponseBody, ClaudeConfig, ClaudeError, ClaudeRequest,
+    ClaudeResponse, SseEvent,
 };
 
 // ---------------------------------------------------------------------------
