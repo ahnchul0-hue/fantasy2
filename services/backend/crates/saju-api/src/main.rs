@@ -6,18 +6,7 @@ use tower_http::cors::CorsLayer;
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
-mod health;
-mod routes;
-
-/// Shared application state passed to all handlers
-#[derive(Clone)]
-pub struct AppState {
-    pub user_repo: UserRepository,
-    pub jwt_service: Arc<JwtService>,
-    pub config: AppConfig,
-    pub claude_client: Arc<saju_engine::ai::ClaudeClient>,
-    pub redis_client: Option<redis::aio::ConnectionManager>,
-}
+use saju_api::{AppState, health, routes};
 
 #[tokio::main]
 async fn main() {
