@@ -9,6 +9,8 @@ import '../../features/auth/domain/auth_state.dart';
 import '../../features/auth/presentation/birth_input_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/profile_screen.dart';
+import '../../features/saju/presentation/manseryeok_screen.dart';
+import '../../features/saju/presentation/saju_reading_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 
 /// Listenable adapter that bridges Riverpod auth state to go_router.
@@ -105,6 +107,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/profile/edit',
         name: 'profile-edit',
         builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: '/saju/manseryeok',
+        name: 'manseryeok',
+        builder: (context, state) => const ManseryeokScreen(),
+      ),
+      GoRoute(
+        path: '/saju/reading',
+        name: 'saju-reading',
+        builder: (context, state) {
+          final readingType =
+              state.uri.queryParameters['type'] ?? 'basic';
+          return SajuReadingScreen(readingType: readingType);
+        },
       ),
     ],
   );
