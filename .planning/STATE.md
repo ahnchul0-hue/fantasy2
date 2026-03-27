@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 03
 status: executing
-last_updated: "2026-03-27T00:35:00Z"
+last_updated: "2026-03-27T00:43:00Z"
 progress:
   total_phases: 10
   completed_phases: 2
   total_plans: 20
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -61,7 +61,7 @@ progress:
 ## Metrics
 
 - Phases completed: 2/10
-- Plans completed: 14/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 1/7)
+- Plans completed: 15/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 2/7)
 - Requirements delivered: 0/37
 - Current velocity: ~7 min/plan
 
@@ -98,6 +98,8 @@ None identified.
 - Provider override pattern for injecting AuthApiClient with actual Dio instance (Plan 02-03)
 - Korean romanization for enum names (Gap/Eul/Byeong) over pinyin (Plan 03-01)
 - CRT formula (6*s - 5*b) % 60 for GanZhi 60-cycle index computation (Plan 03-01)
+- Expanded YearEntry structs over bit-packed u32 for lunar data verifiability (Plan 03-02)
+- Const fn table construction for zero runtime overhead (Plan 03-02)
 
 ## Performance Metrics
 
@@ -111,7 +113,8 @@ None identified.
 | 02 | 03 | 6 min | 7 | 16 |
 | 02 | 05 | 8 min | 5 | 10 |
 | 03 | 01 | 5 min | 4 | 2 |
+| 03 | 02 | 8 min | 3 | 2 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-27 (Plan 03-01 complete)*
+*Last updated: 2026-03-27 (Plan 03-02 complete)*

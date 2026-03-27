@@ -101,8 +101,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MANSE-01 | Phase 3: 만세력 Core Engine | Pending |
-| MANSE-02 | Phase 3: 만세력 Core Engine | Pending |
+| MANSE-01 | Phase 3: 만세력 Core Engine | In Progress (types 03-01) |
+| MANSE-02 | Phase 3: 만세력 Core Engine | In Progress (lunar tables 03-02) |
 | MANSE-03 | Phase 4: 만세력 Advanced Cycles | Pending |
 | MANSE-04 | Phase 3: 만세력 Core Engine | Pending |
 | MANSE-05 | Phase 3: 만세력 Core Engine | Pending |

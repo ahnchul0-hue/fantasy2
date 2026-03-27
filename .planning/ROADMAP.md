@@ -96,9 +96,9 @@ Phase 1 (Infrastructure)
 
 **Requirements:** MANSE-01, MANSE-02, MANSE-04, MANSE-05, MANSE-06
 
-**Plans:**
-1. Port/build 만세력 lookup tables in Rust (천간/지지 cycle data, validated against manseryeok-js and korean_lunar_calendar_py)
-2. Implement 양력->음력, 음력->양력 conversion with 윤달 (leap month) handling (MANSE-02)
+**Plans:** (2/7 complete)
+1. ~~Core types (천간/지지/오행/간지/사주) and 60 Ganzhi system~~ DONE (Plan 03-01)
+2. ~~Lunar calendar lookup tables (1940-2100) with month lengths, leap months, new year dates~~ DONE (Plan 03-02)
 3. Implement 절기 (solar term) boundary calculation for month pillar determination -- month boundaries follow 절기, not calendar months (MANSE-05)
 4. Implement 야자시 (23:00-01:00) day boundary logic -- births in this window must correctly assign the day pillar (MANSE-04)
 5. Implement KST/JST historical timezone conversion for birth dates before 1961 (MANSE-06)
