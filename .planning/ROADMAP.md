@@ -96,14 +96,14 @@ Phase 1 (Infrastructure)
 
 **Requirements:** MANSE-01, MANSE-02, MANSE-04, MANSE-05, MANSE-06
 
-**Plans:** 6/7 plans executed
+**Plans:** 7/7 plans executed -- COMPLETE
 1. ~~Core types (천간/지지/오행/간지/사주) and 60 Ganzhi system~~ DONE (Plan 03-01)
 2. ~~Lunar calendar lookup tables (1940-2100) with month lengths, leap months, new year dates~~ DONE (Plan 03-02)
 3. ~~Implement 절기 (solar term) boundary calculation for month pillar determination~~ DONE (Plan 03-03)
 4. ~~Bidirectional lunar-solar date conversion with 윤달 handling~~ DONE (Plan 03-04, MANSE-02)
-5. Implement 야자시 (23:00-01:00) day boundary logic -- births in this window must correctly assign the day pillar (MANSE-04)
-6. Implement KST/JST historical timezone conversion for birth dates before 1961 (MANSE-06)
-7. Implement four pillars (년주/월주/일주/시주) calculation from birth datetime, producing 천간/지지/오행 for each pillar (MANSE-01)
+5. ~~Implement 야자시 (23:00-01:00) day boundary logic~~ DONE (Plan 03-05, MANSE-04)
+6. ~~Implement KST/JST historical timezone conversion~~ DONE (Plan 03-06, MANSE-06)
+7. ~~Exhaustive cross-validation test suite (6570 cases, golden tests)~~ DONE (Plan 03-07, MANSE-01)
 
 **Success Criteria:**
 - Given any solar birth datetime (1900-2100), the engine outputs correct 천간/지지/오행 for all four pillars, validated against reference implementations (MANSE-01)

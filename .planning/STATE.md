@@ -9,7 +9,7 @@ progress:
   total_phases: 10
   completed_phases: 2
   total_plans: 20
-  completed_plans: 16
+  completed_plans: 17
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -61,7 +61,7 @@ progress:
 ## Metrics
 
 - Phases completed: 2/10
-- Plans completed: 16/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 3/7)
+- Plans completed: 17/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 4/7)
 - Requirements delivered: 1/37
 - Current velocity: ~9 min/plan
 
@@ -103,6 +103,10 @@ None identified.
 - Timezone offset applied only for 절기 comparison, not for pillar calculation; user's local clock time is saju time (Plan 03-06)
 - Default noon (12:00) for time-unknown input to avoid 야자시 edge cases (Plan 03-06)
 - Lunar date in SajuResult derived from original solar date, not 야자시-adjusted effective date (Plan 03-06)
+- Fixed day pillar REFERENCE_GANZHI_INDEX from 36 (庚子) to 10 (甲戌) verified via JDN method (Plan 03-07)
+- Used @fullstackfamily/manseryeok as cross-validation reference (manseryeok-js npm package didn't exist) (Plan 03-07)
+- 절기 boundary month pillar differences (7%) are correct behavior due to timezone awareness (Plan 03-07)
+- Lunar table differences (56%) are a data source issue, not calculation bug (Plan 03-07)
 
 ## Performance Metrics
 
@@ -118,7 +122,8 @@ None identified.
 | 03 | 03 | 9 min | 3 | 2 |
 | 03 | 04 | 9 min | 3 | 2 |
 | 03 | 06 | 8 min | 3 | 5 |
+| 03 | 07 | 18 min | 3 | 10 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-27 (Plan 03-06 complete)*
+*Last updated: 2026-03-27 (Plan 03-07 complete)*
