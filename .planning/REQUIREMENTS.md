@@ -10,7 +10,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### 만세력 엔진
 
 - [ ] **MANSE-01**: 양력 생년월일시를 입력하면 천간/지지/오행을 정확하게 계산한다
-- [ ] **MANSE-02**: 음력↔양력 변환을 정확하게 처리한다 (윤달 포함)
+- [x] **MANSE-02**: 음력↔양력 변환을 정확하게 처리한다 (윤달 포함)
 - [ ] **MANSE-03**: 대운/세운/월운/일운을 정확하게 계산한다
 - [ ] **MANSE-04**: 야자시(23:00~01:00) 경계를 올바르게 처리한다
 - [x] **MANSE-05**: 절기 기반 월 경계를 정확하게 계산한다 (양력 월이 아닌 절기 기준)
@@ -102,7 +102,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | MANSE-01 | Phase 3: 만세력 Core Engine | In Progress (types 03-01) |
-| MANSE-02 | Phase 3: 만세력 Core Engine | In Progress (lunar tables 03-02) |
+| MANSE-02 | Phase 3: 만세력 Core Engine | Complete (03-02 tables + 03-04 conversion) |
 | MANSE-03 | Phase 4: 만세력 Advanced Cycles | Pending |
 | MANSE-04 | Phase 3: 만세력 Core Engine | Pending |
 | MANSE-05 | Phase 3: 만세력 Core Engine | Complete |
