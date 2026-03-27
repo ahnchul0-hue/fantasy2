@@ -3,7 +3,9 @@
 //! - Response validation against computed saju data
 //! - Retry and error handling
 
+pub mod client;
 pub mod sse_parser;
 pub mod types;
 
+pub use client::ClaudeClient;
 pub use types::{ClaudeConfig, ClaudeError, ClaudeRequest, ClaudeResponse, SseEvent};
