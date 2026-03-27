@@ -120,12 +120,11 @@ Phase 1 (Infrastructure)
 
 **Requirements:** MANSE-03
 
-**Plans:**
-1. Implement 대운 (major luck cycle, 10-year periods) calculation based on birth month pillar and gender
-2. Implement 세운 (annual luck cycle) calculation based on the year's 천간/지지
-3. Implement 월운 (monthly luck cycle) calculation based on the month's 천간/지지 within the current year
-4. Implement 일운 (daily luck cycle) calculation based on the day's 천간/지지
-5. Build comprehensive test suite for all cycle calculations, verifying against reference 만세력 sources for multiple birth dates across decades
+**Plans:** (3/4 complete)
+1. ~~Implement 대운 (major luck cycle, 10-year periods) with direction, start age, GanZhi sequence~~ DONE (Plan 04-01)
+2. ~~Implement 세운/월운/일운 cycle calculations reusing pillar logic~~ DONE (Plan 04-02)
+3. ~~Build unified calculate_cycles() API with integration tests~~ DONE (Plan 04-03)
+4. Build comprehensive golden test suite and edge case validation (Plan 04-04)
 
 **Success Criteria:**
 - Given a user's four pillars, the engine correctly computes all 대운 periods with start ages, validated against reference sources (MANSE-03)

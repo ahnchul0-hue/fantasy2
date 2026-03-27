@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 04
 status: executing
-last_updated: "2026-03-27T02:36:46.249Z"
+last_updated: "2026-03-27T02:49:00Z"
 progress:
   total_phases: 10
   completed_phases: 3
   total_plans: 24
-  completed_plans: 22
+  completed_plans: 23
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -25,7 +25,7 @@ progress:
 | 1 | Project Infrastructure & Database | Planned | 2026-03-26 | — |
 | 2 | Authentication & User Management | In Progress | 2026-03-26 | — |
 | 3 | 만세력 Core Engine | In Progress | 2026-03-26 | — |
-| 4 | 만세력 Advanced Cycles | Not Started | — | — |
+| 4 | 만세력 Advanced Cycles | In Progress | 2026-03-27 | — |
 | 5 | AI Integration & Basic Saju Reading | Not Started | — | — |
 | 6 | Subscription & Payment Infrastructure | Not Started | — | — |
 | 7 | Usage Quotas & Entitlement Enforcement | Not Started | — | — |
@@ -61,9 +61,9 @@ progress:
 ## Metrics
 
 - Phases completed: 2/10
-- Plans completed: 17/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 4/7)
-- Requirements delivered: 1/37
-- Current velocity: ~9 min/plan
+- Plans completed: 23/24 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 7/7, Phase 04: 3/4)
+- Requirements delivered: 6/37
+- Current velocity: ~7 min/plan
 
 ## Blockers
 
@@ -109,6 +109,7 @@ None identified.
 - Lunar table differences (56%) are a data source issue, not calculation bug (Plan 03-07)
 - [Phase 04]: Combined types and implementation commits for build correctness; min start_age clamped to 1
 - [Phase 04]: 세운/월운/일운 reuse pillar calculation logic; 일운 no 야자시 adjustment for fortune reading
+- [Phase 04-03]: calculate_cycles() validates reference_date range (1940-2100) at entry; noon as neutral time for saju year determination
 
 ## Performance Metrics
 
@@ -126,8 +127,10 @@ None identified.
 | 03 | 06 | 8 min | 3 | 5 |
 | 03 | 07 | 18 min | 3 | 10 |
 
+| 04 | 01 | 4 min | 3 | 4 |
+| 04 | 02 | 3 min | 3 | 4 |
+| 04 | 03 | 4 min | 2 | 3 |
+
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-27 (Plan 03-07 complete)*
-| Phase 04 P01 | 4 | 3 tasks | 4 files |
-| Phase 04 P02 | 3 | 3 tasks | 4 files |
+*Last updated: 2026-03-27 (Plan 04-03 complete)*
