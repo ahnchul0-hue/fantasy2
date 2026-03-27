@@ -164,5 +164,185 @@ export async function generateTokens(
   return handleResponse<GenerateTokensResponse>(response, endpoint);
 }
 
+// --- Saju Types ---
+
+interface ManseryeokParams {
+  birth_date: string;
+  birth_time?: string;
+  calendar_type: string;
+  is_leap_month?: boolean;
+  gender?: string;
+}
+
+interface PillarJson {
+  stem_hanja: string;
+  stem_korean: string;
+  stem_element: string;
+  branch_hanja: string;
+  branch_korean: string;
+  branch_element: string;
+  ten_god: string | null;
+  hidden_stems: HiddenStemJson[];
+}
+
+interface HiddenStemJson {
+  hanja: string;
+  korean: string;
+  element: string;
+}
+
+interface PillarsJson {
+  year: PillarJson;
+  month: PillarJson;
+  day: PillarJson;
+  hour: PillarJson | null;
+}
+
+interface LunarDateJson {
+  year: number;
+  month: number;
+  day: number;
+  is_leap_month: boolean;
+}
+
+interface AnalysisJson {
+  day_master: string;
+  day_master_element: string;
+  element_counts: Record<string, number>;
+  element_percentages: Record<string, number>;
+  dominant_element: string;
+  weakest_element: string;
+  ten_gods: Record<string, string>;
+}
+
+interface ManseryeokResponse {
+  pillars: PillarsJson;
+  analysis: AnalysisJson;
+  lunar_date: LunarDateJson;
+  solar_date: string;
+  birth_time: string | null;
+  timezone_note: string;
+}
+
+interface ReadingParams {
+  birth_date: string;
+  birth_time?: string;
+  calendar_type: string;
+  is_leap_month?: boolean;
+  gender?: string;
+  reading_type: string;
+}
+
+interface ReadingResponse {
+  saju_data: ManseryeokResponse;
+  interpretation: string;
+  reading_type: string;
+  cached: boolean;
+}
+
+// --- Saju API Functions ---
+
+/**
+ * Get 만세력 (pillar calculation) from the Rust backend.
+ * Returns computed saju pillars and analysis without AI interpretation.
+ */
+export async function getManseryeok(
+  userId: string,
+  params: ManseryeokParams,
+): Promise<ManseryeokResponse> {
+  const queryString = new URLSearchParams(
+    Object.entries(params)
+      .filter((entry): entry is [string, string | boolean] => entry[1] !== undefined)
+      .map(([k, v]): [string, string] => [k, String(v)]),
+  ).toString();
+  const endpoint = `/internal/saju/manseryeok?${queryString}`;
+  const url = `${BACKEND_URL}${endpoint}`;
+
+  logger.info({ userId }, "Requesting manseryeok calculation from backend");
+
+  const response = await fetch(url, {
+    method: "GET",
+    headers: { ...getHeaders(), "X-User-Id": userId },
+  });
+
+  return handleResponse<ManseryeokResponse>(response, endpoint);
+}
+
+/**
+ * Stream a saju reading via SSE from the Rust backend.
+ * Returns raw Response for transparent SSE proxy to client.
+ */
+export async function streamReading(
+  userId: string,
+  params: ReadingParams,
+): Promise<Response> {
+  const queryString = new URLSearchParams(
+    Object.entries(params)
+      .filter((entry): entry is [string, string | boolean] => entry[1] !== undefined)
+      .map(([k, v]): [string, string] => [k, String(v)]),
+  ).toString();
+  const endpoint = `/internal/saju/reading/stream?${queryString}`;
+  const url = `${BACKEND_URL}${endpoint}`;
+
+  logger.info({ userId, readingType: params.reading_type }, "Streaming saju reading from backend");
+
+  const response = await fetch(url, {
+    headers: {
+      ...getHeaders(),
+      "X-User-Id": userId,
+      "Accept": "text/event-stream",
+    },
+  });
+
+  if (!response.ok) {
+    const body = await response.text();
+    logger.error(
+      { endpoint, status: response.status, body },
+      "Backend SSE error",
+    );
+    throw new BackendClientError(
+      `Backend SSE error: ${response.status} ${response.statusText}`,
+      response.status,
+      endpoint,
+    );
+  }
+
+  return response; // Return raw Response for streaming proxy
+}
+
+/**
+ * Request a non-streaming saju reading from the Rust backend.
+ * Returns the full reading result as JSON.
+ */
+export async function postReading(
+  userId: string,
+  params: ReadingParams,
+): Promise<ReadingResponse> {
+  const endpoint = "/internal/saju/reading";
+  const url = `${BACKEND_URL}${endpoint}`;
+
+  logger.info({ userId, readingType: params.reading_type }, "Requesting saju reading from backend");
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { ...getHeaders(), "X-User-Id": userId },
+    body: JSON.stringify(params),
+  });
+
+  return handleResponse<ReadingResponse>(response, endpoint);
+}
+
 export { BackendClientError };
-export type { UserResponse, FindOrCreateUserResponse, GenerateTokensResponse, UpdateProfileInput };
+export type {
+  UserResponse,
+  FindOrCreateUserResponse,
+  GenerateTokensResponse,
+  UpdateProfileInput,
+  ManseryeokParams,
+  ManseryeokResponse,
+  ReadingParams,
+  ReadingResponse,
+  PillarsJson,
+  PillarJson,
+  AnalysisJson,
+};
