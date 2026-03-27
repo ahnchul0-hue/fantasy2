@@ -3,5 +3,8 @@
 //! - 절기 (solar term) boundary calculation
 //! - Historical timezone handling (KST/JST)
 
+pub mod solar_terms;
 pub mod types;
+
+pub use solar_terms::*;
 pub use types::*;
