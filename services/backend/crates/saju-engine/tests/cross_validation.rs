@@ -624,3 +624,151 @@ fn cross_validate_summary() {
         pillar_rate
     );
 }
+
+// ---------------------------------------------------------------------------
+// Golden test cases (hand-verified, strict match required for pillars)
+// ---------------------------------------------------------------------------
+
+#[derive(Deserialize)]
+struct GoldenTestData {
+    metadata: GoldenMetadata,
+    cases: Vec<GoldenTestCase>,
+}
+
+#[derive(Deserialize)]
+struct GoldenMetadata {
+    total_cases: usize,
+}
+
+#[derive(Deserialize)]
+struct GoldenTestCase {
+    id: String,
+    label: String,
+    input: TestInput,
+    expected: GoldenExpected,
+}
+
+#[derive(Deserialize)]
+struct GoldenExpected {
+    year_stem: usize,
+    year_branch: usize,
+    year_hanja: String,
+    month_stem: usize,
+    month_branch: usize,
+    month_hanja: String,
+    day_stem: usize,
+    day_branch: usize,
+    #[allow(dead_code)]
+    day_hanja: String,
+    hour_stem: usize,
+    hour_branch: usize,
+    #[allow(dead_code)]
+    hour_hanja: Option<String>,
+    lunar_year: i32,
+    lunar_month: u8,
+    lunar_day: u8,
+    is_leap_month: bool,
+}
+
+/// Golden test: hand-verified cases where pillar match is strictly required.
+/// These cases are cross-validated against manseryeok-js and, where possible,
+/// verified against online 만세력 references.
+/// Lunar date differences are documented but not blocking.
+#[test]
+fn golden_test_cases() {
+    let data: GoldenTestData = serde_json::from_str(
+        include_str!("test_data/golden_tests.json"),
+    )
+    .expect("Failed to parse golden_tests.json");
+
+    assert!(
+        data.cases.len() >= 50,
+        "Expected 50+ golden cases, got {}",
+        data.cases.len()
+    );
+
+    let mut pillar_pass = 0u32;
+    let mut pillar_fail = 0u32;
+    let mut lunar_pass = 0u32;
+    let mut lunar_fail = 0u32;
+    let mut failures: Vec<String> = Vec::new();
+
+    for case in &data.cases {
+        let birth = make_birth(&case.input);
+        match calculate_four_pillars(&birth) {
+            Ok(result) => {
+                let e = &case.expected;
+                let p = &result.pillars;
+                let l = &result.lunar_date;
+
+                let pillars_ok = p.year.stem.index() == e.year_stem
+                    && p.year.branch.index() == e.year_branch
+                    && p.month.stem.index() == e.month_stem
+                    && p.month.branch.index() == e.month_branch
+                    && p.day.stem.index() == e.day_stem
+                    && p.day.branch.index() == e.day_branch
+                    && p.hour.as_ref().map(|h| {
+                        h.stem.index() == e.hour_stem && h.branch.index() == e.hour_branch
+                    }).unwrap_or(false);
+
+                let lunar_ok = l.year == e.lunar_year
+                    && l.month == e.lunar_month
+                    && l.day == e.lunar_day
+                    && l.is_leap_month == e.is_leap_month;
+
+                if pillars_ok {
+                    pillar_pass += 1;
+                } else {
+                    pillar_fail += 1;
+                    failures.push(format!(
+                        "PILLAR FAIL [{}] '{}' {}-{:02}-{:02} {:02}h: \
+                         year={}({}) exp={}:{} | month={}({}) exp={}:{} | \
+                         day={}({}:{}) exp={}:{} | hour={:?}",
+                        case.id,
+                        case.label,
+                        case.input.solar_year,
+                        case.input.solar_month,
+                        case.input.solar_day,
+                        case.input.hour,
+                        p.year, e.year_hanja,
+                        e.year_stem, e.year_branch,
+                        p.month, e.month_hanja,
+                        e.month_stem, e.month_branch,
+                        p.day, p.day.stem.index(), p.day.branch.index(),
+                        e.day_stem, e.day_branch,
+                        p.hour.map(|h| format!("{}({}:{})", h, h.stem.index(), h.branch.index()))
+                    ));
+                }
+                if lunar_ok {
+                    lunar_pass += 1;
+                } else {
+                    lunar_fail += 1;
+                }
+            }
+            Err(e) => {
+                pillar_fail += 1;
+                failures.push(format!("ERROR [{}] '{}': {}", case.id, case.label, e));
+            }
+        }
+    }
+
+    eprintln!(
+        "\n=== Golden test results ===\n  Cases: {}\n  Pillar pass: {}\n  Pillar fail: {}\n  Lunar pass: {}\n  Lunar fail: {}\n",
+        data.cases.len(), pillar_pass, pillar_fail, lunar_pass, lunar_fail
+    );
+
+    if !failures.is_empty() {
+        eprintln!("Pillar failures:");
+        for f in &failures {
+            eprintln!("  {}", f);
+        }
+    }
+
+    // Golden tests require 100% pillar match
+    assert_eq!(
+        pillar_fail, 0,
+        "Golden test pillar failures: {}\n{}",
+        pillar_fail,
+        failures.join("\n")
+    );
+}
