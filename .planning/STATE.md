@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 05
 status: completed
-last_updated: "2026-03-27T04:16:46.048Z"
+last_updated: "2026-03-27T04:18:22.425Z"
 progress:
   total_phases: 10
   completed_phases: 4
   total_plans: 31
-  completed_plans: 28
+  completed_plans: 29
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -119,6 +119,9 @@ None identified.
 - [Phase 05]: Traditional right-to-left column order (시주/일주/월주/년주) in saju data tables for AI
 - [Phase 05]: Transparent SSE proxy returns raw Response.body without parsing for zero-overhead streaming
 - [Phase 05]: X-Accel-Buffering: no header for nginx compatibility in SSE proxy
+- [Phase 05]: Graceful Redis init: warn + continue if Redis unavailable, no hard failure
+- [Phase 05]: pin_mut! used for Claude SSE stream in async_stream! macro (impl Stream is !Unpin)
+- [Phase 05]: Invalid AI responses returned to client but NOT cached; warnings sent via SSE
 
 ## Performance Metrics
 
@@ -147,3 +150,4 @@ None identified.
 | Phase 05 P02 | 9 min | 5 tasks | 7 files |
 | Phase 05 P03 | 9 min | 5 tasks | 8 files |
 | Phase 05 P05 | 3 min | 2 tasks | 3 files |
+| Phase 05 P04 | 5 min | 3 tasks | 4 files |
