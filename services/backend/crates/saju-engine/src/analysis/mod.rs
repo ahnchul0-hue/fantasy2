@@ -6,5 +6,7 @@
 //! - 용신 (Favorable Element) identification
 
 pub mod types;
+pub mod ten_gods;
 
 pub use types::*;
+pub use ten_gods::{analyze_ten_gods, determine_ten_god, element_relation, generates, controls};
