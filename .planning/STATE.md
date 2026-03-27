@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 05
 status: completed
-last_updated: "2026-03-27T04:05:35.636Z"
+last_updated: "2026-03-27T04:16:46.048Z"
 progress:
   total_phases: 10
   completed_phases: 4
   total_plans: 31
-  completed_plans: 26
+  completed_plans: 28
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -117,6 +117,8 @@ None identified.
 - [Phase 05]: SHA-256 cache key from pillars + reading_type + version for Redis caching (D-07)
 - [Phase 05]: Same system prompt for Basic/Personality/Aptitude; future reading types diverge in Phase 8
 - [Phase 05]: Traditional right-to-left column order (시주/일주/월주/년주) in saju data tables for AI
+- [Phase 05]: Transparent SSE proxy returns raw Response.body without parsing for zero-overhead streaming
+- [Phase 05]: X-Accel-Buffering: no header for nginx compatibility in SSE proxy
 
 ## Performance Metrics
 
@@ -144,3 +146,4 @@ None identified.
 *Last updated: 2026-03-27 (Phase 04 complete, Plan 04-04)*
 | Phase 05 P02 | 9 min | 5 tasks | 7 files |
 | Phase 05 P03 | 9 min | 5 tasks | 8 files |
+| Phase 05 P05 | 3 min | 2 tasks | 3 files |
