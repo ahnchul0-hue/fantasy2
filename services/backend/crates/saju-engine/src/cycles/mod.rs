@@ -1,0 +1,12 @@
+//! Fortune cycle (운세 주기) calculation module.
+//!
+//! - 대운 (Major Luck Cycle) -- 10-year periods
+//! - 세운 (Annual Luck Cycle) -- yearly GanZhi
+//! - 월운 (Monthly Luck Cycle) -- monthly GanZhi
+//! - 일운 (Daily Luck Cycle) -- daily GanZhi
+
+pub mod major_cycle;
+pub mod types;
+
+pub use major_cycle::*;
+pub use types::*;
