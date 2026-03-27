@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 05
 status: completed
-last_updated: "2026-03-27T04:18:22.425Z"
+last_updated: "2026-03-27T04:34:35.683Z"
 progress:
   total_phases: 10
   completed_phases: 4
   total_plans: 31
-  completed_plans: 29
+  completed_plans: 30
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -122,6 +122,9 @@ None identified.
 - [Phase 05]: Graceful Redis init: warn + continue if Redis unavailable, no hard failure
 - [Phase 05]: pin_mut! used for Claude SSE stream in async_stream! macro (impl Stream is !Unpin)
 - [Phase 05]: Invalid AI responses returned to client but NOT cached; warnings sent via SSE
+- [Phase 05]: analyzer_plugin ^0.13.0 dependency override for build_runner compatibility with analyzer 7.6.0
+- [Phase 05]: StateNotifier (not AsyncNotifier) for fine-grained SSE streaming state control in Flutter
+- [Phase 05]: Compact/full mode FourPillarsTable widget for reuse across manseryeok and reading screens
 
 ## Performance Metrics
 
@@ -151,3 +154,4 @@ None identified.
 | Phase 05 P03 | 9 min | 5 tasks | 8 files |
 | Phase 05 P05 | 3 min | 2 tasks | 3 files |
 | Phase 05 P04 | 5 min | 3 tasks | 4 files |
+| Phase 05 P06 | 12 min | 5 tasks | 14 files |
