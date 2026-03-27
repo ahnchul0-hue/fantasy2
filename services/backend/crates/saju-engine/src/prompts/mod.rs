@@ -4,5 +4,6 @@
 //! - Version tracking for A/B testing
 
 pub mod types;
+pub mod system_prompt;
 
 pub use types::{BuiltPrompt, ReadingType};
