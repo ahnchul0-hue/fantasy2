@@ -44,6 +44,9 @@ async-stream = "0.3"
 # Auth
 jsonwebtoken = "9"
 
+# Crypto
+sha2 = "0.10"
+
 # Utilities
 uuid = { version = "1", features = ["v4", "serde"] }
 thiserror = "2"
