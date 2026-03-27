@@ -12,7 +12,7 @@
 | 1 | Project Infrastructure & Database | — (infrastructure) | None |
 | 2 | Authentication & User Management | AUTH-01..04 | Phase 1 |
 | 3 | 6/7 | In Progress|  |
-| 4 | 만세력 Advanced Cycles | MANSE-03 | Phase 3 |
+| 4 | 만세력 Advanced Cycles (COMPLETE) | MANSE-03 | Phase 3 |
 | 5 | AI Integration & Basic Saju Reading | SAJU-01, SAJU-05, SAJU-06, SAJU-07 | Phase 2, Phase 4 |
 | 6 | Subscription & Payment Infrastructure | PAY-01..04, PAY-07, PAY-08 | Phase 2 |
 | 7 | Usage Quotas & Entitlement Enforcement | PAY-05, PAY-06, PAY-09 | Phase 6 |
@@ -120,11 +120,11 @@ Phase 1 (Infrastructure)
 
 **Requirements:** MANSE-03
 
-**Plans:** (3/4 complete)
+**Plans:** (4/4 complete)
 1. ~~Implement 대운 (major luck cycle, 10-year periods) with direction, start age, GanZhi sequence~~ DONE (Plan 04-01)
 2. ~~Implement 세운/월운/일운 cycle calculations reusing pillar logic~~ DONE (Plan 04-02)
 3. ~~Build unified calculate_cycles() API with integration tests~~ DONE (Plan 04-03)
-4. Build comprehensive golden test suite and edge case validation (Plan 04-04)
+4. ~~Build comprehensive golden test suite and edge case validation~~ DONE (Plan 04-04)
 
 **Success Criteria:**
 - Given a user's four pillars, the engine correctly computes all 대운 periods with start ages, validated against reference sources (MANSE-03)

@@ -4,19 +4,19 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 04
 status: executing
-last_updated: "2026-03-27T02:49:00Z"
+last_updated: "2026-03-27T02:55:00Z"
 progress:
   total_phases: 10
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 24
-  completed_plans: 23
+  completed_plans: 24
 ---
 
 # State: AI 사주 앱 (사주천명)
 
 **Created:** 2026-03-26
-**Current Phase:** 04
-**Status:** Executing Phase 04
+**Current Phase:** 05
+**Status:** Phase 04 Complete, Ready for Phase 05
 
 ## Progress
 
@@ -25,7 +25,7 @@ progress:
 | 1 | Project Infrastructure & Database | Planned | 2026-03-26 | — |
 | 2 | Authentication & User Management | In Progress | 2026-03-26 | — |
 | 3 | 만세력 Core Engine | In Progress | 2026-03-26 | — |
-| 4 | 만세력 Advanced Cycles | In Progress | 2026-03-27 | — |
+| 4 | 만세력 Advanced Cycles | Complete | 2026-03-27 | 2026-03-27 |
 | 5 | AI Integration & Basic Saju Reading | Not Started | — | — |
 | 6 | Subscription & Payment Infrastructure | Not Started | — | — |
 | 7 | Usage Quotas & Entitlement Enforcement | Not Started | — | — |
@@ -60,8 +60,8 @@ progress:
 
 ## Metrics
 
-- Phases completed: 2/10
-- Plans completed: 23/24 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 7/7, Phase 04: 3/4)
+- Phases completed: 4/10
+- Plans completed: 24/24 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 7/7, Phase 04: 4/4)
 - Requirements delivered: 6/37
 - Current velocity: ~7 min/plan
 
@@ -110,6 +110,7 @@ None identified.
 - [Phase 04]: Combined types and implementation commits for build correctness; min start_age clamped to 1
 - [Phase 04]: 세운/월운/일운 reuse pillar calculation logic; 일운 no 야자시 adjustment for fortune reading
 - [Phase 04-03]: calculate_cycles() validates reference_date range (1940-2100) at entry; noon as neutral time for saju year determination
+- [Phase 04-04]: 2024 입춘 is Feb 4 at 03:03 KST per embedded data table (not 17:27 from some external sources)
 
 ## Performance Metrics
 
@@ -130,7 +131,8 @@ None identified.
 | 04 | 01 | 4 min | 3 | 4 |
 | 04 | 02 | 3 min | 3 | 4 |
 | 04 | 03 | 4 min | 2 | 3 |
+| 04 | 04 | 5 min | 2 | 2 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-27 (Plan 04-03 complete)*
+*Last updated: 2026-03-27 (Phase 04 complete, Plan 04-04)*
