@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **MANSE-02**: 음력↔양력 변환을 정확하게 처리한다 (윤달 포함)
 - [ ] **MANSE-03**: 대운/세운/월운/일운을 정확하게 계산한다
 - [ ] **MANSE-04**: 야자시(23:00~01:00) 경계를 올바르게 처리한다
-- [ ] **MANSE-05**: 절기 기반 월 경계를 정확하게 계산한다 (양력 월이 아닌 절기 기준)
+- [x] **MANSE-05**: 절기 기반 월 경계를 정확하게 계산한다 (양력 월이 아닌 절기 기준)
 - [ ] **MANSE-06**: 한국 시간대 변환(KST/JST 역사적 전환)을 올바르게 처리한다
 
 ### 인증
@@ -105,7 +105,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MANSE-02 | Phase 3: 만세력 Core Engine | In Progress (lunar tables 03-02) |
 | MANSE-03 | Phase 4: 만세력 Advanced Cycles | Pending |
 | MANSE-04 | Phase 3: 만세력 Core Engine | Pending |
-| MANSE-05 | Phase 3: 만세력 Core Engine | Pending |
+| MANSE-05 | Phase 3: 만세력 Core Engine | Complete |
 | MANSE-06 | Phase 3: 만세력 Core Engine | Pending |
 | AUTH-01 | Phase 2: Authentication & User Management | In Progress (backend 02-01, gateway 02-02, flutter 02-03, e2e 02-05) |
 | AUTH-02 | Phase 2: Authentication & User Management | In Progress (backend 02-01, gateway 02-02, flutter 02-03, e2e 02-05) |
