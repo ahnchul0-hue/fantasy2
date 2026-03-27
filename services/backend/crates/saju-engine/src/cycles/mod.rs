@@ -5,8 +5,10 @@
 //! - 월운 (Monthly Luck Cycle) -- monthly GanZhi
 //! - 일운 (Daily Luck Cycle) -- daily GanZhi
 
+pub mod annual_cycle;
 pub mod major_cycle;
 pub mod types;
 
+pub use annual_cycle::*;
 pub use major_cycle::*;
 pub use types::*;
