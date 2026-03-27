@@ -2,21 +2,21 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 02
+current_phase: 03
 status: executing
-last_updated: "2026-03-26T13:16:17Z"
+last_updated: "2026-03-27T00:35:00Z"
 progress:
   total_phases: 10
-  completed_phases: 1
-  total_plans: 13
-  completed_plans: 12
+  completed_phases: 2
+  total_plans: 20
+  completed_plans: 14
 ---
 
 # State: AI 사주 앱 (사주천명)
 
 **Created:** 2026-03-26
-**Current Phase:** 02
-**Status:** Executing Phase 02
+**Current Phase:** 03
+**Status:** Executing Phase 03
 
 ## Progress
 
@@ -24,7 +24,7 @@ progress:
 |-------|------|--------|---------|-----------|
 | 1 | Project Infrastructure & Database | Planned | 2026-03-26 | — |
 | 2 | Authentication & User Management | In Progress | 2026-03-26 | — |
-| 3 | 만세력 Core Engine | Not Started | — | — |
+| 3 | 만세력 Core Engine | In Progress | 2026-03-26 | — |
 | 4 | 만세력 Advanced Cycles | Not Started | — | — |
 | 5 | AI Integration & Basic Saju Reading | Not Started | — | — |
 | 6 | Subscription & Payment Infrastructure | Not Started | — | — |
@@ -60,10 +60,10 @@ progress:
 
 ## Metrics
 
-- Phases completed: 1/10
-- Plans completed: 12/13 (Phase 01: 8/8, Phase 02: 4/5)
+- Phases completed: 2/10
+- Plans completed: 14/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 1/7)
 - Requirements delivered: 0/37
-- Current velocity: ~9 min/plan
+- Current velocity: ~7 min/plan
 
 ## Blockers
 
@@ -96,6 +96,8 @@ None identified.
 - AuthNotifierListenable adapter bridges Riverpod to go_router refreshListenable (Plan 02-03)
 - Separate plain Dio for auth endpoints vs interceptor-equipped Dio for protected endpoints (Plan 02-03)
 - Provider override pattern for injecting AuthApiClient with actual Dio instance (Plan 02-03)
+- Korean romanization for enum names (Gap/Eul/Byeong) over pinyin (Plan 03-01)
+- CRT formula (6*s - 5*b) % 60 for GanZhi 60-cycle index computation (Plan 03-01)
 
 ## Performance Metrics
 
@@ -108,7 +110,8 @@ None identified.
 | 02 | 02 | 5 min | 8 | 10 |
 | 02 | 03 | 6 min | 7 | 16 |
 | 02 | 05 | 8 min | 5 | 10 |
+| 03 | 01 | 5 min | 4 | 2 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-26 (Plan 02-05 complete)*
+*Last updated: 2026-03-27 (Plan 03-01 complete)*
