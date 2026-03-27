@@ -25,12 +25,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### 사주 분석
 
-- [ ] **SAJU-01**: 사용자가 사주팔자 기본 분석을 받을 수 있다 (성격, 적성, 인생 흐름)
+- [x] **SAJU-01**: 사용자가 사주팔자 기본 분석을 받을 수 있다 (성격, 적성, 인생 흐름)
 - [ ] **SAJU-02**: 사용자가 두 사람의 궁합을 볼 수 있다 (연애/결혼 궁합)
 - [ ] **SAJU-03**: 사용자가 오늘의 운세를 매일 받을 수 있다 (일간 운세)
 - [ ] **SAJU-04**: 사용자가 이번달 운세를 월 1회 받을 수 있다 (월간 운세)
 - [ ] **SAJU-05**: 사용자가 만세력 조회를 할 수 있다 (천간/지지/십성/지장간 시각화)
-- [ ] **SAJU-06**: 사용자가 성격/적성 분석을 받을 수 있다 (사주 기반)
+- [x] **SAJU-06**: 사용자가 성격/적성 분석을 받을 수 있다 (사주 기반)
 - [x] **SAJU-07**: AI가 사주 해석 시 만세력 엔진의 계산 결과만 기반으로 자연어 해석한다 (AI가 사주 계산하지 않음)
 
 ### 질문형 상담
@@ -111,12 +111,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-02 | Phase 2: Authentication & User Management | In Progress (backend 02-01, gateway 02-02, flutter 02-03, e2e 02-05) |
 | AUTH-03 | Phase 2: Authentication & User Management | In Progress (flutter 02-03 auto-login, e2e 02-05) |
 | AUTH-04 | Phase 2: Authentication & User Management | In Progress (gateway 02-02, flutter 02-03 logout, e2e 02-05) |
-| SAJU-01 | Phase 5: AI Integration & Basic Saju Reading | Pending |
+| SAJU-01 | Phase 5: AI Integration & Basic Saju Reading | Complete |
 | SAJU-02 | Phase 8: Content Expansion | Pending |
 | SAJU-03 | Phase 8: Content Expansion | Pending |
 | SAJU-04 | Phase 8: Content Expansion | Pending |
 | SAJU-05 | Phase 5: AI Integration & Basic Saju Reading | Pending |
-| SAJU-06 | Phase 5: AI Integration & Basic Saju Reading | Pending |
+| SAJU-06 | Phase 5: AI Integration & Basic Saju Reading | Complete |
 | SAJU-07 | Phase 5: AI Integration & Basic Saju Reading | Complete |
 | QNST-01 | Phase 8: Content Expansion | Pending |
 | QNST-02 | Phase 8: Content Expansion | Pending |

@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 05
 status: completed
-last_updated: "2026-03-27T03:51:24.953Z"
+last_updated: "2026-03-27T04:05:35.636Z"
 progress:
   total_phases: 10
   completed_phases: 4
   total_plans: 31
-  completed_plans: 25
+  completed_plans: 26
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -114,6 +114,9 @@ None identified.
 - [Phase 05]: Circuit breaker: 5 consecutive failures -> 30s open, resets on success
 - [Phase 05]: Anti-hallucination validation: day stem + 2 other stems = PASS; contradictory claims = FAIL
 - [Phase 05]: SSE parser ignores unknown event types (content_block_start, ping) gracefully
+- [Phase 05]: SHA-256 cache key from pillars + reading_type + version for Redis caching (D-07)
+- [Phase 05]: Same system prompt for Basic/Personality/Aptitude; future reading types diverge in Phase 8
+- [Phase 05]: Traditional right-to-left column order (시주/일주/월주/년주) in saju data tables for AI
 
 ## Performance Metrics
 
@@ -140,3 +143,4 @@ None identified.
 *State initialized: 2026-03-26*
 *Last updated: 2026-03-27 (Phase 04 complete, Plan 04-04)*
 | Phase 05 P02 | 9 min | 5 tasks | 7 files |
+| Phase 05 P03 | 9 min | 5 tasks | 8 files |
