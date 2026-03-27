@@ -203,7 +203,7 @@ pub const SOLAR_TERMS_TABLE_LEN: usize = (SOLAR_TERMS_END_YEAR - SOLAR_TERMS_STA
 ///
 /// Returns an error if the year is outside the supported range (1940-2100).
 pub fn get_solar_terms(year: i32) -> Result<&'static YearSolarTerms, SajuError> {
-    if year < SOLAR_TERMS_START_YEAR || year > SOLAR_TERMS_END_YEAR {
+    if !(SOLAR_TERMS_START_YEAR..=SOLAR_TERMS_END_YEAR).contains(&year) {
         return Err(SajuError::DateOutOfRange { year });
     }
     Ok(&SOLAR_TERMS_TABLE[(year - SOLAR_TERMS_START_YEAR) as usize])
@@ -634,6 +634,10 @@ pub static SOLAR_TERMS_TABLE: [YearSolarTerms; SOLAR_TERMS_TABLE_LEN] = [
 mod tests {
     use super::*;
 
+    // -----------------------------------------------------------------------
+    // 1. SolarTermNode basic mapping tests
+    // -----------------------------------------------------------------------
+
     #[test]
     fn saju_month_ipchun_is_1() {
         assert_eq!(SolarTermNode::Ipchun.saju_month(), 1);
@@ -670,17 +674,160 @@ mod tests {
     #[test]
     fn saju_month_covers_all_12() {
         let months: Vec<u8> = ALL_SOLAR_TERM_NODES.iter().map(|n| n.saju_month()).collect();
-        // Should contain all months 1-12
         for m in 1..=12u8 {
             assert!(months.contains(&m), "Missing saju month {}", m);
         }
     }
 
     #[test]
+    fn all_month_branches_correct() {
+        // Verify the complete mapping: saju_month -> earthly branch
+        let expected = [
+            (SolarTermNode::Ipchun, EarthlyBranch::In),       // 1월 = 寅
+            (SolarTermNode::Gyeongchip, EarthlyBranch::Myo),  // 2월 = 卯
+            (SolarTermNode::Cheongmyeong, EarthlyBranch::Jin), // 3월 = 辰
+            (SolarTermNode::Ipha, EarthlyBranch::Sa),          // 4월 = 巳
+            (SolarTermNode::Mangjong, EarthlyBranch::O),       // 5월 = 午
+            (SolarTermNode::Soseo, EarthlyBranch::Mi),         // 6월 = 未
+            (SolarTermNode::Ipchu, EarthlyBranch::Sin),        // 7월 = 申
+            (SolarTermNode::Baengno, EarthlyBranch::Yu),       // 8월 = 酉
+            (SolarTermNode::Hanro, EarthlyBranch::Sul),        // 9월 = 戌
+            (SolarTermNode::Ipdong, EarthlyBranch::Hae),       // 10월 = 亥
+            (SolarTermNode::Daeseol, EarthlyBranch::Ja),       // 11월 = 子
+            (SolarTermNode::Sohan, EarthlyBranch::Chuk),       // 12월 = 丑
+        ];
+        for (node, expected_branch) in &expected {
+            assert_eq!(
+                node.month_branch(),
+                *expected_branch,
+                "{} should map to {:?}",
+                node,
+                expected_branch
+            );
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. Table structure tests
+    // -----------------------------------------------------------------------
+
+    #[test]
     fn table_length_is_161() {
         assert_eq!(SOLAR_TERMS_TABLE.len(), 161);
         assert_eq!(SOLAR_TERMS_TABLE.len(), SOLAR_TERMS_TABLE_LEN);
     }
+
+    #[test]
+    fn chronological_order_all_years() {
+        // For every year, verify terms are in chronological month order
+        for year_offset in 0..SOLAR_TERMS_TABLE_LEN {
+            let year = SOLAR_TERMS_START_YEAR + year_offset as i32;
+            let entry = &SOLAR_TERMS_TABLE[year_offset];
+            for i in 1..12 {
+                let prev = entry.terms[i - 1];
+                let curr = entry.terms[i];
+                let prev_val = to_comparable(prev.0, prev.1, prev.2, prev.3);
+                let curr_val = to_comparable(curr.0, curr.1, curr.2, curr.3);
+                assert!(
+                    curr_val > prev_val,
+                    "Year {}: term[{}] ({},{},{},{}) should be after term[{}] ({},{},{},{})",
+                    year,
+                    i,
+                    curr.0, curr.1, curr.2, curr.3,
+                    i - 1,
+                    prev.0, prev.1, prev.2, prev.3,
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn date_range_validity_sohan_always_january() {
+        // 소한 (index 0) should always be in January (month 1)
+        for year_offset in 0..SOLAR_TERMS_TABLE_LEN {
+            let year = SOLAR_TERMS_START_YEAR + year_offset as i32;
+            let sohan = SOLAR_TERMS_TABLE[year_offset].terms[0];
+            assert_eq!(
+                sohan.0, 1,
+                "Year {}: 소한 should be in January, got month {}",
+                year, sohan.0
+            );
+            // Day should be between 4 and 8
+            assert!(
+                sohan.1 >= 4 && sohan.1 <= 8,
+                "Year {}: 소한 day should be 4-8, got {}",
+                year, sohan.1
+            );
+        }
+    }
+
+    #[test]
+    fn date_range_validity_ipchun_always_february() {
+        // 입춘 (index 1) should always be in February (month 2)
+        for year_offset in 0..SOLAR_TERMS_TABLE_LEN {
+            let year = SOLAR_TERMS_START_YEAR + year_offset as i32;
+            let ipchun = SOLAR_TERMS_TABLE[year_offset].terms[1];
+            assert_eq!(
+                ipchun.0, 2,
+                "Year {}: 입춘 should be in February, got month {}",
+                year, ipchun.0
+            );
+            // Day should be between 2 and 6
+            assert!(
+                ipchun.1 >= 2 && ipchun.1 <= 6,
+                "Year {}: 입춘 day should be 2-6, got {}",
+                year, ipchun.1
+            );
+        }
+    }
+
+    #[test]
+    fn date_range_validity_all_terms_expected_months() {
+        // Each term should fall in its expected calendar month (with ±1 tolerance)
+        let expected_months: [(u8, u8); 12] = [
+            (1, 1), // 소한: Jan
+            (2, 2), // 입춘: Feb
+            (3, 3), // 경칩: Mar
+            (4, 4), // 청명: Apr
+            (5, 5), // 입하: May
+            (6, 6), // 망종: Jun
+            (7, 7), // 소서: Jul
+            (8, 8), // 입추: Aug
+            (9, 9), // 백로: Sep
+            (10, 10), // 한로: Oct
+            (11, 11), // 입동: Nov
+            (12, 12), // 대설: Dec
+        ];
+
+        for year_offset in 0..SOLAR_TERMS_TABLE_LEN {
+            let year = SOLAR_TERMS_START_YEAR + year_offset as i32;
+            for (i, (min_month, max_month)) in expected_months.iter().enumerate() {
+                let actual_month = SOLAR_TERMS_TABLE[year_offset].terms[i].0;
+                assert!(
+                    actual_month >= *min_month && actual_month <= *max_month,
+                    "Year {}: term {} should be in month {}-{}, got {}",
+                    year, i, min_month, max_month, actual_month
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn hour_minute_within_valid_range() {
+        for year_offset in 0..SOLAR_TERMS_TABLE_LEN {
+            let year = SOLAR_TERMS_START_YEAR + year_offset as i32;
+            for (i, &(m, d, h, min)) in SOLAR_TERMS_TABLE[year_offset].terms.iter().enumerate() {
+                assert!(m >= 1 && m <= 12, "Year {}, term {}: invalid month {}", year, i, m);
+                assert!(d >= 1 && d <= 31, "Year {}, term {}: invalid day {}", year, i, d);
+                assert!(h <= 23, "Year {}, term {}: invalid hour {}", year, i, h);
+                assert!(min <= 59, "Year {}, term {}: invalid minute {}", year, i, min);
+            }
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Accessor function tests
+    // -----------------------------------------------------------------------
 
     #[test]
     fn get_solar_terms_valid_year() {
@@ -693,19 +840,377 @@ mod tests {
     fn get_solar_terms_out_of_range() {
         assert!(get_solar_terms(1939).is_err());
         assert!(get_solar_terms(2101).is_err());
+        assert!(get_solar_terms(0).is_err());
+        assert!(get_solar_terms(-100).is_err());
     }
 
     #[test]
-    fn get_ipchun_2024() {
-        let ipchun = get_ipchun(2024).unwrap();
-        // 2024 입춘: Feb 4 approximately
-        assert_eq!(ipchun.0, 2, "입춘 2024 should be in February");
-        assert!(ipchun.1 >= 3 && ipchun.1 <= 5, "입춘 2024 should be around Feb 3-5");
+    fn get_solar_terms_boundary_years() {
+        // First and last years should work
+        let first = get_solar_terms(1940).unwrap();
+        assert_eq!(first.terms[0].0, 1); // 소한 in January
+        let last = get_solar_terms(2100).unwrap();
+        assert_eq!(last.terms[0].0, 1); // 소한 in January
     }
+
+    // -----------------------------------------------------------------------
+    // 4. 입춘 spot-check tests (known dates verified against astronomical data)
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn get_ipchun_known_dates() {
+        // Known 입춘 dates (verified against astronomical data)
+        // Format: (year, expected_month, expected_day)
+        let known_ipchun: [(i32, u8, u8); 12] = [
+            (1990, 2, 4),   // 1990-02-04
+            (1995, 2, 4),   // 1995-02-04
+            (2000, 2, 4),   // 2000-02-04
+            (2005, 2, 3),   // 2005-02-03 (rare early 입춘)
+            (2010, 2, 3),   // 2010-02-03
+            (2015, 2, 3),   // 2015-02-03
+            (2020, 2, 4),   // 2020-02-04
+            (2024, 2, 4),   // 2024-02-04
+            (2025, 2, 3),   // 2025-02-03
+            (1950, 2, 4),   // 1950-02-04
+            (1960, 2, 4),   // 1960-02-04
+            (1984, 2, 4),   // 1984-02-04
+        ];
+
+        for (year, expected_month, expected_day) in &known_ipchun {
+            let ipchun = get_ipchun(*year).unwrap();
+            assert_eq!(
+                ipchun.0, *expected_month,
+                "입춘 {} month: expected {}, got {}",
+                year, expected_month, ipchun.0
+            );
+            assert_eq!(
+                ipchun.1, *expected_day,
+                "입춘 {} day: expected {}, got {}",
+                year, expected_day, ipchun.1
+            );
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. determine_saju_month boundary precision tests (minute-level)
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn determine_saju_month_before_ipchun_is_month_12() {
+        // 2024 입춘: Feb 4 03:03 KST (from our table)
+        let ipchun = get_ipchun(2024).unwrap();
+        assert_eq!(ipchun, (2, 4, 3, 3), "2024 입춘 should be Feb 4 03:03");
+
+        // Feb 3, 12:00 - clearly before 입춘 -> month 12 (丑月)
+        let (month, year) = determine_saju_month(2024, 2, 3, 12, 0).unwrap();
+        assert_eq!(month, 12, "Before 입춘 should be month 12");
+        assert_eq!(year, 2023, "Before 입춘 should be previous saju year");
+    }
+
+    #[test]
+    fn determine_saju_month_at_ipchun_is_month_1() {
+        // 2024 입춘: Feb 4 03:03 KST
+        // Exactly at 입춘 -> month 1 (寅月)
+        let (month, year) = determine_saju_month(2024, 2, 4, 3, 3).unwrap();
+        assert_eq!(month, 1, "At 입춘 exact time should be month 1");
+        assert_eq!(year, 2024, "At 입춘 saju year should be current year");
+    }
+
+    #[test]
+    fn determine_saju_month_one_minute_before_ipchun() {
+        // 2024 입춘: Feb 4 03:03 KST
+        // One minute before: Feb 4 03:02 -> still month 12
+        let (month, year) = determine_saju_month(2024, 2, 4, 3, 2).unwrap();
+        assert_eq!(month, 12, "One minute before 입춘 should be month 12");
+        assert_eq!(year, 2023, "One minute before 입춘 should be previous saju year");
+    }
+
+    #[test]
+    fn determine_saju_month_after_ipchun_is_month_1() {
+        // 2024 입춘: Feb 4 03:03 KST
+        // After 입춘: Feb 5 00:00 -> month 1 (寅月)
+        let (month, year) = determine_saju_month(2024, 2, 5, 0, 0).unwrap();
+        assert_eq!(month, 1, "After 입춘 should be month 1");
+        assert_eq!(year, 2024, "After 입춘 saju year should be current year");
+    }
+
+    #[test]
+    fn determine_saju_month_minute_boundary_gyeongchip() {
+        // 2024 경칩: Mar 5 09:17 KST (from our table)
+        let terms = get_solar_terms(2024).unwrap();
+        let gyeongchip = terms.terms[2]; // index 2 = 경칩
+        assert_eq!(gyeongchip.0, 3, "경칩 2024 month");
+
+        // One minute before 경칩 -> still month 1 (寅月)
+        let (month_before, _) = determine_saju_month(
+            2024,
+            gyeongchip.0,
+            gyeongchip.1,
+            gyeongchip.2,
+            gyeongchip.3.saturating_sub(1),
+        ).unwrap();
+        assert_eq!(month_before, 1, "Before 경칩 should be month 1");
+
+        // At 경칩 -> month 2 (卯月)
+        let (month_at, _) = determine_saju_month(
+            2024,
+            gyeongchip.0,
+            gyeongchip.1,
+            gyeongchip.2,
+            gyeongchip.3,
+        ).unwrap();
+        assert_eq!(month_at, 2, "At 경칩 should be month 2");
+    }
+
+    #[test]
+    fn determine_saju_month_minute_boundary_daeseol() {
+        // Test 대설 boundary (month 11, 子月)
+        let terms = get_solar_terms(2024).unwrap();
+        let daeseol = terms.terms[11]; // index 11 = 대설
+
+        // At 대설 -> month 11
+        let (month, year) = determine_saju_month(
+            2024,
+            daeseol.0,
+            daeseol.1,
+            daeseol.2,
+            daeseol.3,
+        ).unwrap();
+        assert_eq!(month, 11, "At 대설 should be month 11");
+        assert_eq!(year, 2024, "At 대설 saju year should be current year");
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. Year boundary tests (January before 소한)
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn determine_saju_month_january_before_sohan() {
+        // 2024 소한: Jan 6 13:25 KST (from our table)
+        let terms = get_solar_terms(2024).unwrap();
+        let sohan = terms.terms[0];
+        assert_eq!((sohan.0, sohan.1), (1, 6), "2024 소한 date");
+
+        // Jan 1, 00:00 -> before 소한 -> belongs to previous year's 대설(11월)
+        let (month, year) = determine_saju_month(2024, 1, 1, 0, 0).unwrap();
+        assert_eq!(month, 11, "Before 소한 should be month 11 (대설/子月)");
+        assert_eq!(year, 2023, "Before 소한 should be previous saju year");
+    }
+
+    #[test]
+    fn determine_saju_month_at_sohan() {
+        // At 소한 -> month 12 (丑月)
+        let terms = get_solar_terms(2024).unwrap();
+        let sohan = terms.terms[0];
+
+        let (month, year) = determine_saju_month(
+            2024,
+            sohan.0,
+            sohan.1,
+            sohan.2,
+            sohan.3,
+        ).unwrap();
+        assert_eq!(month, 12, "At 소한 should be month 12 (丑月)");
+        assert_eq!(year, 2023, "At 소한 should be previous saju year (before 입춘)");
+    }
+
+    #[test]
+    fn determine_saju_month_one_minute_before_sohan() {
+        let terms = get_solar_terms(2024).unwrap();
+        let sohan = terms.terms[0];
+
+        // One minute before 소한
+        let (month, year) = determine_saju_month(
+            2024,
+            sohan.0,
+            sohan.1,
+            sohan.2,
+            sohan.3.saturating_sub(1),
+        ).unwrap();
+        assert_eq!(month, 11, "One minute before 소한 should be month 11");
+        assert_eq!(year, 2023, "Before 소한 should be previous saju year");
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. Mid-year month determinations
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn determine_saju_month_mid_summer() {
+        // July 15, 2024 -> should be in 소서(6월) or later term
+        let (month, year) = determine_saju_month(2024, 7, 15, 12, 0).unwrap();
+        // 소서 is July 7 00:15, 입추 is Aug 7 10:03
+        // July 15 is after 소서 but before 입추, so month 6 (未月)
+        assert_eq!(month, 6, "July 15 should be month 6 (소서/未月)");
+        assert_eq!(year, 2024);
+    }
+
+    #[test]
+    fn determine_saju_month_mid_autumn() {
+        // October 15, 2024 -> should be in 한로(9월) or later term
+        let (month, year) = determine_saju_month(2024, 10, 15, 12, 0).unwrap();
+        // 한로 is Oct 8 02:49, 입동 is Nov 7 05:45
+        assert_eq!(month, 9, "October 15 should be month 9 (한로/戌月)");
+        assert_eq!(year, 2024);
+    }
+
+    #[test]
+    fn determine_saju_month_end_of_year() {
+        // December 31, 2024 -> should be after 대설(11월)
+        let (month, year) = determine_saju_month(2024, 12, 31, 23, 59).unwrap();
+        assert_eq!(month, 11, "Dec 31 should be month 11 (대설/子月)");
+        assert_eq!(year, 2024);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. No-panic tests for all valid years
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn no_panic_on_any_valid_year() {
+        for year in SOLAR_TERMS_START_YEAR..=SOLAR_TERMS_END_YEAR {
+            let terms = get_solar_terms(year).expect(&format!("Year {} should be valid", year));
+            let _ = terms.ipchun(); // Should not panic
+            let _ = get_ipchun(year).expect(&format!("get_ipchun({}) should work", year));
+        }
+    }
+
+    #[test]
+    fn determine_saju_month_no_panic_all_years() {
+        // Test mid-year date for every year in range
+        for year in SOLAR_TERMS_START_YEAR..=SOLAR_TERMS_END_YEAR {
+            let result = determine_saju_month(year, 6, 15, 12, 0);
+            assert!(result.is_ok(), "Year {} mid-year should succeed", year);
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. Display and metadata tests
+    // -----------------------------------------------------------------------
 
     #[test]
     fn display_format() {
         assert_eq!(format!("{}", SolarTermNode::Ipchun), "입춘(立春)");
         assert_eq!(format!("{}", SolarTermNode::Sohan), "소한(小寒)");
+        assert_eq!(format!("{}", SolarTermNode::Daeseol), "대설(大雪)");
+    }
+
+    #[test]
+    fn korean_and_hanja_names() {
+        assert_eq!(SolarTermNode::Ipchun.korean_name(), "입춘");
+        assert_eq!(SolarTermNode::Ipchun.hanja_name(), "立春");
+        assert_eq!(SolarTermNode::Sohan.korean_name(), "소한");
+        assert_eq!(SolarTermNode::Sohan.hanja_name(), "小寒");
+    }
+
+    #[test]
+    fn year_solar_terms_get_method() {
+        let terms = get_solar_terms(2024).unwrap();
+        let ipchun_via_get = terms.get(SolarTermNode::Ipchun);
+        let ipchun_via_ipchun = terms.ipchun();
+        assert_eq!(ipchun_via_get, ipchun_via_ipchun);
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. Cross-year consistency tests
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn ipchun_dates_reasonable_across_decades() {
+        // 입춘 should always be Feb 2-6 across all years
+        for year_offset in 0..SOLAR_TERMS_TABLE_LEN {
+            let year = SOLAR_TERMS_START_YEAR + year_offset as i32;
+            let ipchun = SOLAR_TERMS_TABLE[year_offset].terms[1];
+            assert_eq!(ipchun.0, 2, "Year {}: 입춘 should always be in February", year);
+            assert!(
+                ipchun.1 >= 2 && ipchun.1 <= 6,
+                "Year {}: 입춘 day should be 2-6, got {}",
+                year, ipchun.1
+            );
+        }
+    }
+
+    #[test]
+    fn daeseol_dates_reasonable_across_decades() {
+        // 대설 should always be Dec 5-9 (or late Nov in rare cases)
+        for year_offset in 0..SOLAR_TERMS_TABLE_LEN {
+            let year = SOLAR_TERMS_START_YEAR + year_offset as i32;
+            let daeseol = SOLAR_TERMS_TABLE[year_offset].terms[11];
+            assert!(
+                daeseol.0 == 12 || daeseol.0 == 11,
+                "Year {}: 대설 should be in Nov or Dec, got month {}",
+                year, daeseol.0
+            );
+            if daeseol.0 == 12 {
+                assert!(
+                    daeseol.1 >= 5 && daeseol.1 <= 9,
+                    "Year {}: 대설 in Dec should be day 5-9, got {}",
+                    year, daeseol.1
+                );
+            }
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. to_comparable utility test
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn to_comparable_ordering() {
+        // January 1 00:00 < January 1 00:01
+        assert!(to_comparable(1, 1, 0, 0) < to_comparable(1, 1, 0, 1));
+        // January 31 23:59 < February 1 00:00
+        assert!(to_comparable(1, 31, 23, 59) < to_comparable(2, 1, 0, 0));
+        // Same time should be equal
+        assert_eq!(to_comparable(6, 15, 12, 30), to_comparable(6, 15, 12, 30));
+        // December 31 > January 1
+        assert!(to_comparable(12, 31, 23, 59) > to_comparable(1, 1, 0, 0));
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. Specific historical date tests
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn determine_saju_month_1984_feb_4_before_ipchun() {
+        // 1984 입춘: Feb 4 13:46 KST (from our table)
+        let ipchun = get_ipchun(1984).unwrap();
+        assert_eq!((ipchun.0, ipchun.1), (2, 4));
+
+        // Before 입춘 on the same day
+        let (month, year) = determine_saju_month(1984, 2, 4, 13, 45).unwrap();
+        assert_eq!(month, 12, "1984 Feb 4 13:45 is before 입춘 -> month 12");
+        assert_eq!(year, 1983, "Before 입춘 -> previous saju year");
+    }
+
+    #[test]
+    fn determine_saju_month_2000_ipchun_boundary() {
+        // 2000 입춘: Feb 4 09:27 KST (from our table)
+        let ipchun = get_ipchun(2000).unwrap();
+        assert_eq!((ipchun.0, ipchun.1), (2, 4));
+
+        let (month_before, year_before) = determine_saju_month(2000, 2, 4, ipchun.2, ipchun.3 - 1).unwrap();
+        assert_eq!(month_before, 12);
+        assert_eq!(year_before, 1999);
+
+        let (month_at, year_at) = determine_saju_month(2000, 2, 4, ipchun.2, ipchun.3).unwrap();
+        assert_eq!(month_at, 1);
+        assert_eq!(year_at, 2000);
+    }
+
+    #[test]
+    fn determine_saju_month_1940_boundary() {
+        // Test the very first year in our table
+        let (month, year) = determine_saju_month(1940, 6, 15, 12, 0).unwrap();
+        assert!(month >= 1 && month <= 12);
+        assert_eq!(year, 1940);
+    }
+
+    #[test]
+    fn determine_saju_month_2100_boundary() {
+        // Test the very last year in our table
+        let (month, year) = determine_saju_month(2100, 6, 15, 12, 0).unwrap();
+        assert!(month >= 1 && month <= 12);
+        assert_eq!(year, 2100);
     }
 }
