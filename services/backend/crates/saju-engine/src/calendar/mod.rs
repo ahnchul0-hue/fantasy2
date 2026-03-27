@@ -3,5 +3,6 @@
 //! - 절기 (solar term) boundary calculation
 //! - Historical timezone handling (KST/JST)
 
+pub mod lunar_data;
 pub mod types;
 pub use types::*;
