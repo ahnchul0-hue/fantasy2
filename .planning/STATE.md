@@ -4,19 +4,19 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 05
 status: completed
-last_updated: "2026-03-27T04:34:35.683Z"
+last_updated: "2026-03-27T04:48:19Z"
 progress:
   total_phases: 10
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 31
-  completed_plans: 30
+  completed_plans: 31
 ---
 
 # State: AI 사주 앱 (사주천명)
 
 **Created:** 2026-03-26
-**Current Phase:** 05
-**Status:** Phase 04 Complete, Ready for Phase 05
+**Current Phase:** 06
+**Status:** Phase 05 Complete, Ready for Phase 06
 
 ## Progress
 
@@ -26,7 +26,7 @@ progress:
 | 2 | Authentication & User Management | In Progress | 2026-03-26 | — |
 | 3 | 만세력 Core Engine | In Progress | 2026-03-26 | — |
 | 4 | 만세력 Advanced Cycles | Complete | 2026-03-27 | 2026-03-27 |
-| 5 | AI Integration & Basic Saju Reading | Not Started | — | — |
+| 5 | AI Integration & Basic Saju Reading | Complete | 2026-03-27 | 2026-03-27 |
 | 6 | Subscription & Payment Infrastructure | Not Started | — | — |
 | 7 | Usage Quotas & Entitlement Enforcement | Not Started | — | — |
 | 8 | Content Expansion | Not Started | — | — |
@@ -60,9 +60,9 @@ progress:
 
 ## Metrics
 
-- Phases completed: 4/10
-- Plans completed: 24/24 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 7/7, Phase 04: 4/4)
-- Requirements delivered: 6/37
+- Phases completed: 5/10
+- Plans completed: 31/31 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 7/7, Phase 04: 4/4, Phase 05: 7/7)
+- Requirements delivered: 10/37
 - Current velocity: ~7 min/plan
 
 ## Blockers
@@ -125,6 +125,8 @@ None identified.
 - [Phase 05]: analyzer_plugin ^0.13.0 dependency override for build_runner compatibility with analyzer 7.6.0
 - [Phase 05]: StateNotifier (not AsyncNotifier) for fine-grained SSE streaming state control in Flutter
 - [Phase 05]: Compact/full mode FourPillarsTable widget for reuse across manseryeok and reading screens
+- [Phase 05-07]: Extracted AppState and routes into lib.rs for saju-api integration test accessibility
+- [Phase 05-07]: Test RSA keys embedded in route tests for JwtService (saju routes don't use JWT but AppState requires it)
 
 ## Performance Metrics
 
@@ -149,9 +151,10 @@ None identified.
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-27 (Phase 04 complete, Plan 04-04)*
+*Last updated: 2026-03-27 (Phase 05 complete, Plan 05-07)*
 | Phase 05 P02 | 9 min | 5 tasks | 7 files |
 | Phase 05 P03 | 9 min | 5 tasks | 8 files |
 | Phase 05 P05 | 3 min | 2 tasks | 3 files |
 | Phase 05 P04 | 5 min | 3 tasks | 4 files |
 | Phase 05 P06 | 12 min | 5 tasks | 14 files |
+| Phase 05 P07 | 12 min | 4 tasks | 7 files |

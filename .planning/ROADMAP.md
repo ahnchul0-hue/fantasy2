@@ -13,7 +13,7 @@
 | 2 | Authentication & User Management | AUTH-01..04 | Phase 1 |
 | 3 | 6/7 | In Progress|  |
 | 4 | 만세력 Advanced Cycles (COMPLETE) | MANSE-03 | Phase 3 |
-| 5 | AI Integration & Basic Saju Reading | SAJU-01, SAJU-05, SAJU-06, SAJU-07 | Phase 2, Phase 4 |
+| 5 | AI Integration & Basic Saju Reading (COMPLETE) | SAJU-01, SAJU-05, SAJU-06, SAJU-07 | Phase 2, Phase 4 |
 | 6 | Subscription & Payment Infrastructure | PAY-01..04, PAY-07, PAY-08 | Phase 2 |
 | 7 | Usage Quotas & Entitlement Enforcement | PAY-05, PAY-06, PAY-09 | Phase 6 |
 | 8 | Content Expansion | SAJU-02, SAJU-03, SAJU-04, QNST-01, QNST-02, QNST-03 | Phase 5, Phase 7 |
@@ -139,17 +139,14 @@ Phase 1 (Infrastructure)
 
 **Requirements:** SAJU-01, SAJU-05, SAJU-06, SAJU-07
 
-**Plans:**
-1. Build Claude API client in Rust (thin HTTP wrapper over Messages API, with retry, timeout, error handling)
-2. Design and implement prompt template system: composable prompt modules for 사주 context injection (pillars, 오행, 십신), separated by reading type
-3. Implement 십신 (ten gods) relationship analysis from four pillars (determines personality/career interpretation framework)
-4. Implement 오행 balance analysis (wood/fire/earth/metal/water distribution, 용신 identification)
-5. Build "사주 profile" persistence: generate once per user, store structured saju data in PostgreSQL, reuse across all features for consistency
-6. Implement 기본 사주 분석 prompt template: personality (성격), aptitude (적성), life flow (인생 흐름) -- AI receives only pre-computed data (SAJU-07)
-7. Implement AI response validation: verify the AI output references the user's actual 천간/지지/오행 data, reject responses that contradict computed facts
-8. Build Flutter 만세력 조회 screen: display 천간/지지/십성/지장간 in traditional format (SAJU-05)
-9. Build Flutter 사주 분석 result screen: display AI interpretation with structured saju data summary
-10. Wire end-to-end flow: Flutter input -> TS Gateway (auth) -> Rust Engine (compute + prompt + AI) -> Flutter display
+**Plans:** 7/7 complete -- COMPLETE
+1. ~~Implement saju analysis module (십신/오행/지장간/신강신약) + Claude API client with circuit breaker~~ DONE (Plan 05-01)
+2. ~~Claude API HTTP client with streaming SSE parser, retry, and circuit breaker~~ DONE (Plan 05-02)
+3. ~~Prompt template system with anti-hallucination directives and structured saju data injection~~ DONE (Plan 05-03)
+4. ~~Rust API endpoints: GET /manseryeok, GET /reading/stream (SSE), POST /reading with Redis caching~~ DONE (Plan 05-04)
+5. ~~Gateway saju proxy routes with auth enforcement and transparent SSE streaming~~ DONE (Plan 05-05)
+6. ~~Flutter screens: ManseryeokScreen, SajuReadingScreen, FourPillarsTable, ElementChart, StreamingText~~ DONE (Plan 05-06)
+7. ~~End-to-end integration testing: 33 tests across Rust, API, and gateway~~ DONE (Plan 05-07)
 
 **Success Criteria:**
 - A user enters their birth datetime and receives a complete 사주팔자 analysis covering 성격, 적성, 인생 흐름 (SAJU-01)
@@ -324,4 +321,4 @@ Phase 1 (Infrastructure)
 
 ---
 *Roadmap created: 2026-03-26*
-*Last updated: 2026-03-26*
+*Last updated: 2026-03-27 (Phase 05 complete)*
