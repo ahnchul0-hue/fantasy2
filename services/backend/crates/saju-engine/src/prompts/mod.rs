@@ -5,5 +5,6 @@
 
 pub mod types;
 pub mod system_prompt;
+pub mod data_module;
 
 pub use types::{BuiltPrompt, ReadingType};
