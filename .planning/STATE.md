@@ -4,7 +4,7 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 03
 status: executing
-last_updated: "2026-03-27T00:57:53Z"
+last_updated: "2026-03-27T00:59:31Z"
 progress:
   total_phases: 10
   completed_phases: 2
@@ -98,9 +98,8 @@ None identified.
 - Provider override pattern for injecting AuthApiClient with actual Dio instance (Plan 02-03)
 - Stored 절기 timestamps as (month,day,hour,minute) tuples with integer encoding for comparison (Plan 03-03)
 - Embedded 161 years of 절기 data inline in Rust source for zero-runtime-cost static access (Plan 03-03)
-- 1900-01-01 = GanZhi index 36 (庚子) as day pillar reference point (Plan 03-05)
-- 야자시 (23:00-23:59) advances effective date to next day for all pillar calculations (Plan 03-05)
-- Tuple-based lexicographic comparison for 입춘 minute-level boundary check (Plan 03-05)
+- Anchor-based algorithm using per-year lunar_new_year_solar instead of global epoch to avoid cumulative drift (Plan 03-04)
+- Table data as source of truth for holiday dates; some external source dates differ by 1 day (Plan 03-04)
 
 ## Performance Metrics
 
@@ -114,8 +113,8 @@ None identified.
 | 02 | 03 | 6 min | 7 | 16 |
 | 02 | 05 | 8 min | 5 | 10 |
 | 03 | 03 | 9 min | 3 | 2 |
-| 03 | 05 | 7 min | 5 | 5 |
+| 03 | 04 | 9 min | 3 | 2 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-27 (Plan 03-05 complete)*
+*Last updated: 2026-03-27 (Plan 03-04 complete)*
