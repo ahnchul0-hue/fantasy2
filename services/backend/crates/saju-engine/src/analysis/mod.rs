@@ -1,5 +1,10 @@
 //! 사주 analysis module
-//! - 오행 (Five Elements) balance analysis
 //! - 십신 (Ten Gods) relationship analysis
+//! - 오행 (Five Elements) balance analysis
+//! - 지장간 (Hidden Stems) lookup
+//! - 신강/신약 (Day Master Strength) determination
 //! - 용신 (Favorable Element) identification
-//! - 대운/세운/월운/일운 cycle calculations
+
+pub mod types;
+
+pub use types::*;
