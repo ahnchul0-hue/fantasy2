@@ -15,8 +15,12 @@ use chrono::NaiveDate;
 
 use crate::calendar::types::GanZhi;
 
-/// Reference: 1900-01-01 (solar) = 庚子日 = GanZhi index 36.
-const REFERENCE_GANZHI_INDEX: usize = 36;
+/// Reference: 1900-01-01 (solar) = 甲戌日 = GanZhi index 10.
+///
+/// Verified via Julian Day Number method: JDN(1900-01-01) = 2415021.
+/// GanZhi index = (JDN + 49) % 60 = (2415021 + 49) % 60 = 10.
+/// Cross-validated against manseryeok-js and online 만세력 references.
+const REFERENCE_GANZHI_INDEX: usize = 10;
 
 /// Calculate the day pillar (일주) for a given effective solar date.
 ///
@@ -65,41 +69,42 @@ mod tests {
 
     #[test]
     fn day_pillar_reference_date() {
-        // 1900-01-01 = 庚子 (index 36)
+        // 1900-01-01 = 甲戌 (index 10)
+        // Verified via JDN: (2415021 + 49) % 60 = 10
         let date = NaiveDate::from_ymd_opt(1900, 1, 1).unwrap();
         let gz = calculate_day_pillar(date);
-        assert_eq!(gz.stem, HeavenlyStem::Gyeong);
-        assert_eq!(gz.branch, EarthlyBranch::Ja);
-        assert_eq!(gz.index(), 36);
-        assert_eq!(format!("{}", gz), "庚子");
+        assert_eq!(gz.stem, HeavenlyStem::Gap);
+        assert_eq!(gz.branch, EarthlyBranch::Sul);
+        assert_eq!(gz.index(), 10);
+        assert_eq!(format!("{}", gz), "甲戌");
     }
 
     #[test]
     fn day_pillar_next_day() {
-        // 1900-01-02 = 辛丑 (index 37)
+        // 1900-01-02 = 乙亥 (index 11)
         let date = NaiveDate::from_ymd_opt(1900, 1, 2).unwrap();
         let gz = calculate_day_pillar(date);
-        assert_eq!(gz.stem, HeavenlyStem::Sin);
-        assert_eq!(gz.branch, EarthlyBranch::Chuk);
-        assert_eq!(gz.index(), 37);
-        assert_eq!(format!("{}", gz), "辛丑");
+        assert_eq!(gz.stem, HeavenlyStem::Eul);
+        assert_eq!(gz.branch, EarthlyBranch::Hae);
+        assert_eq!(gz.index(), 11);
+        assert_eq!(format!("{}", gz), "乙亥");
     }
 
     #[test]
     fn day_pillar_60_day_cycle() {
-        // 1900-01-01 + 60 days = 1900-03-02 should be 庚子 again (index 36)
+        // 1900-01-01 + 60 days = 1900-03-02 should be 甲戌 again (index 10)
         let date = NaiveDate::from_ymd_opt(1900, 3, 2).unwrap();
         let gz = calculate_day_pillar(date);
-        assert_eq!(gz.index(), 36);
-        assert_eq!(format!("{}", gz), "庚子");
+        assert_eq!(gz.index(), 10);
+        assert_eq!(format!("{}", gz), "甲戌");
     }
 
     #[test]
     fn day_pillar_120_day_cycle() {
-        // 1900-01-01 + 120 days = 1900-05-01 should be 庚子 again
+        // 1900-01-01 + 120 days = 1900-05-01 should be 甲戌 again
         let date = NaiveDate::from_ymd_opt(1900, 5, 1).unwrap();
         let gz = calculate_day_pillar(date);
-        assert_eq!(gz.index(), 36);
+        assert_eq!(gz.index(), 10);
     }
 
     #[test]
@@ -109,32 +114,33 @@ mod tests {
         for i in 0..10 {
             let date = base + chrono::Duration::days(i);
             let gz = calculate_day_pillar(date);
-            assert_eq!(gz.index(), (36 + i as usize) % 60);
+            assert_eq!(gz.index(), (10 + i as usize) % 60);
         }
     }
 
     #[test]
     fn day_pillar_modern_date_2024_01_01() {
         // 2024-01-01: days from 1900-01-01 = 45290 days
-        // (45290 % 60 + 36) % 60 = (50 + 36) % 60 = 86 % 60 = 26
-        // index 26 = 庚寅
+        // (45290 % 60 + 10) % 60 = (50 + 10) % 60 = 0
+        // index 0 = 甲子 (cross-validated with manseryeok-js)
         let date = NaiveDate::from_ymd_opt(2024, 1, 1).unwrap();
         let gz = calculate_day_pillar(date);
         let days = (date - NaiveDate::from_ymd_opt(1900, 1, 1).unwrap()).num_days();
         assert_eq!(days, 45290);
-        let expected_idx = ((45290 % 60) as usize + 36) % 60;
-        assert_eq!(expected_idx, 26);
-        assert_eq!(gz.index(), 26);
+        let expected_idx = ((45290 % 60) as usize + 10) % 60;
+        assert_eq!(expected_idx, 0);
+        assert_eq!(gz.index(), 0);
+        assert_eq!(format!("{}", gz), "甲子");
     }
 
     #[test]
     fn day_pillar_before_reference() {
-        // 1899-12-31 = 1 day before reference. Should be index 35 = 己亥
+        // 1899-12-31 = 1 day before reference. Should be index 9 = 癸酉
         let date = NaiveDate::from_ymd_opt(1899, 12, 31).unwrap();
         let gz = calculate_day_pillar(date);
-        assert_eq!(gz.index(), 35);
-        assert_eq!(gz.stem, HeavenlyStem::Gi);
-        assert_eq!(gz.branch, EarthlyBranch::Hae);
+        assert_eq!(gz.index(), 9);
+        assert_eq!(gz.stem, HeavenlyStem::Gye);
+        assert_eq!(gz.branch, EarthlyBranch::Yu);
     }
 
     // --- 야자시 tests ---

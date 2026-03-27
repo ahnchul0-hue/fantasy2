@@ -526,11 +526,12 @@ mod tests {
     }
 
     /// Compute expected day pillar index for a given date.
+    /// Reference: 1900-01-01 = 甲戌 = GanZhi index 10.
     fn expected_day_index(year: i32, month: u32, day: u32) -> usize {
         let date = NaiveDate::from_ymd_opt(year, month, day).unwrap();
         let ref_date = NaiveDate::from_ymd_opt(1900, 1, 1).unwrap();
         let days = (date - ref_date).num_days();
-        (((days % 60 + 60) % 60) as usize + 36) % 60
+        (((days % 60 + 60) % 60) as usize + 10) % 60
     }
 
     // --- Known complete 사주 verification (20+ cases) ---
@@ -540,7 +541,7 @@ mod tests {
         // 甲子年 丙寅月 (after 입춘)
         let birth = solar_birth(1984, 2, 5, 0, 0);
         let r = calculate_four_pillars(&birth).unwrap();
-        assert_pillars(&r, "甲子", "丙寅", expected_day_index(1984, 2, 5), Some("丙子"));
+        assert_pillars(&r, "甲子", "丙寅", expected_day_index(1984, 2, 5), Some("甲子"));
     }
 
     #[test]
@@ -560,7 +561,7 @@ mod tests {
         // branch: month 5 = 午(6) -> 壬午
         let birth = solar_birth(1990, 6, 15, 14, 30);
         let r = calculate_four_pillars(&birth).unwrap();
-        assert_pillars(&r, "庚午", "壬午", expected_day_index(1990, 6, 15), Some("丁未"));
+        assert_pillars(&r, "庚午", "壬午", expected_day_index(1990, 6, 15), Some("乙未"));
         // hour: 14:30 = 未시(branch 7). Day stem for 1990-06-15 determines hour stem via 日上起時法
     }
 

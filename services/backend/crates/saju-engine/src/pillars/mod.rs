@@ -88,14 +88,14 @@ mod integration_tests {
         assert_eq!(format!("{}", p.month), "丙寅");
 
         // Day: 1984-02-05. days from 1900-01-01 = 30715
-        // (30715 % 60 + 36) % 60 = (55 + 36) % 60 = 91 % 60 = 31
-        // index 31 = stem 31%10=1(乙), branch 31%12=7(未) = 乙未
-        let expected_day_idx = 31;
+        // (30715 % 60 + 10) % 60 = (55 + 10) % 60 = 65 % 60 = 5
+        // index 5 = stem 5%10=5(己), branch 5%12=5(巳) = 己巳
+        let expected_day_idx = 5;
         assert_eq!(p.day.index(), expected_day_idx);
 
-        // Hour: hour 0 = 子시. Day stem = 乙(1), jasi_stem = (1%5)*2 = 2 = 丙
-        // stem = (2+0)%10 = 2 = 丙, branch = 子
-        assert_eq!(format!("{}", p.hour.unwrap()), "丙子");
+        // Hour: hour 0 = 子시. Day stem = 己(5), jasi_stem = (5%5)*2 = 0 = 甲
+        // stem = (0+0)%10 = 0 = 甲, branch = 子
+        assert_eq!(format!("{}", p.hour.unwrap()), "甲子");
     }
 
     // Test 2: 2024-01-01 12:00 (before 입춘, still 2023 saju year)
@@ -113,8 +113,8 @@ mod integration_tests {
         // We just verify it's valid
         assert!(p.month.is_valid());
 
-        // Day: index 26 (verified earlier for 2024-01-01)
-        assert_eq!(p.day.index(), 26);
+        // Day: index 0 (甲子, cross-validated with manseryeok-js for 2024-01-01)
+        assert_eq!(p.day.index(), 0);
 
         // Hour: 12:00 = 午시 (branch index 6)
         assert_eq!(p.hour.unwrap().branch, EarthlyBranch::O);
@@ -133,11 +133,12 @@ mod integration_tests {
         assert_eq!(format!("{}", p.month), "丙寅");
 
         // Day: days from 1900-01-01 to 2024-02-10 = 45330
-        // (45330 % 60 + 36) % 60 = (30 + 36) % 60 = 66 % 60 = 6
+        // (45330 % 60 + 10) % 60 = (30 + 10) % 60 = 40
+        // index 40 = 甲辰 (cross-validated with manseryeok-js)
         let date = NaiveDate::from_ymd_opt(2024, 2, 10).unwrap();
         let days = (date - NaiveDate::from_ymd_opt(1900, 1, 1).unwrap()).num_days();
         assert_eq!(days, 45330);
-        assert_eq!(p.day.index(), 6);
+        assert_eq!(p.day.index(), 40);
 
         // Hour: 8:30 = 辰시 (branch index 4)
         assert_eq!(p.hour.unwrap().branch, EarthlyBranch::Jin);
