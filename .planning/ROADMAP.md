@@ -11,7 +11,7 @@
 |-------|------|-------------|------------|
 | 1 | Project Infrastructure & Database | — (infrastructure) | None |
 | 2 | Authentication & User Management | AUTH-01..04 | Phase 1 |
-| 3 | 만세력 Core Engine | MANSE-01, MANSE-02, MANSE-04, MANSE-05, MANSE-06 | Phase 1 |
+| 3 | 6/7 | In Progress|  |
 | 4 | 만세력 Advanced Cycles | MANSE-03 | Phase 3 |
 | 5 | AI Integration & Basic Saju Reading | SAJU-01, SAJU-05, SAJU-06, SAJU-07 | Phase 2, Phase 4 |
 | 6 | Subscription & Payment Infrastructure | PAY-01..04, PAY-07, PAY-08 | Phase 2 |
@@ -96,7 +96,7 @@ Phase 1 (Infrastructure)
 
 **Requirements:** MANSE-01, MANSE-02, MANSE-04, MANSE-05, MANSE-06
 
-**Plans:** (4/7 complete)
+**Plans:** 6/7 plans executed
 1. ~~Core types (천간/지지/오행/간지/사주) and 60 Ganzhi system~~ DONE (Plan 03-01)
 2. ~~Lunar calendar lookup tables (1940-2100) with month lengths, leap months, new year dates~~ DONE (Plan 03-02)
 3. ~~Implement 절기 (solar term) boundary calculation for month pillar determination~~ DONE (Plan 03-03)

@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 03
 status: executing
-last_updated: "2026-03-27T00:59:31Z"
+last_updated: "2026-03-27T01:14:00Z"
 progress:
   total_phases: 10
   completed_phases: 2
   total_plans: 20
-  completed_plans: 15
+  completed_plans: 16
 ---
 
 # State: AI 사주 앱 (사주천명)
@@ -61,7 +61,7 @@ progress:
 ## Metrics
 
 - Phases completed: 2/10
-- Plans completed: 15/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 2/7)
+- Plans completed: 16/20 (Phase 01: 8/8, Phase 02: 5/5, Phase 03: 3/7)
 - Requirements delivered: 1/37
 - Current velocity: ~9 min/plan
 
@@ -100,6 +100,9 @@ None identified.
 - Embedded 161 years of 절기 data inline in Rust source for zero-runtime-cost static access (Plan 03-03)
 - Anchor-based algorithm using per-year lunar_new_year_solar instead of global epoch to avoid cumulative drift (Plan 03-04)
 - Table data as source of truth for holiday dates; some external source dates differ by 1 day (Plan 03-04)
+- Timezone offset applied only for 절기 comparison, not for pillar calculation; user's local clock time is saju time (Plan 03-06)
+- Default noon (12:00) for time-unknown input to avoid 야자시 edge cases (Plan 03-06)
+- Lunar date in SajuResult derived from original solar date, not 야자시-adjusted effective date (Plan 03-06)
 
 ## Performance Metrics
 
@@ -114,7 +117,8 @@ None identified.
 | 02 | 05 | 8 min | 5 | 10 |
 | 03 | 03 | 9 min | 3 | 2 |
 | 03 | 04 | 9 min | 3 | 2 |
+| 03 | 06 | 8 min | 3 | 5 |
 
 ---
 *State initialized: 2026-03-26*
-*Last updated: 2026-03-27 (Plan 03-04 complete)*
+*Last updated: 2026-03-27 (Plan 03-06 complete)*
