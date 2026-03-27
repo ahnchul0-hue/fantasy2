@@ -31,7 +31,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SAJU-04**: 사용자가 이번달 운세를 월 1회 받을 수 있다 (월간 운세)
 - [ ] **SAJU-05**: 사용자가 만세력 조회를 할 수 있다 (천간/지지/십성/지장간 시각화)
 - [ ] **SAJU-06**: 사용자가 성격/적성 분석을 받을 수 있다 (사주 기반)
-- [ ] **SAJU-07**: AI가 사주 해석 시 만세력 엔진의 계산 결과만 기반으로 자연어 해석한다 (AI가 사주 계산하지 않음)
+- [x] **SAJU-07**: AI가 사주 해석 시 만세력 엔진의 계산 결과만 기반으로 자연어 해석한다 (AI가 사주 계산하지 않음)
 
 ### 질문형 상담
 
@@ -117,7 +117,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SAJU-04 | Phase 8: Content Expansion | Pending |
 | SAJU-05 | Phase 5: AI Integration & Basic Saju Reading | Pending |
 | SAJU-06 | Phase 5: AI Integration & Basic Saju Reading | Pending |
-| SAJU-07 | Phase 5: AI Integration & Basic Saju Reading | Pending |
+| SAJU-07 | Phase 5: AI Integration & Basic Saju Reading | Complete |
 | QNST-01 | Phase 8: Content Expansion | Pending |
 | QNST-02 | Phase 8: Content Expansion | Pending |
 | QNST-03 | Phase 8: Content Expansion | Pending |
